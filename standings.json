@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-20T04:39:48+00:00",
+  "generated_at": "2026-12-20T05:25:40+00:00",
   "columns": [
     {
       "key": "gp",
@@ -54,7 +54,12 @@
             "diff": "+2",
             "streak": "W3"
           },
-          "rank": 1
+          "rank": 1,
+          "wins": 2,
+          "otw": null,
+          "otl": null,
+          "losses": 1,
+          "record": "2-?-?-1"
         },
         {
           "team": "Toronto Sceptres",
@@ -70,7 +75,12 @@
             "diff": "+8",
             "streak": "L1"
           },
-          "rank": 2
+          "rank": 2,
+          "wins": 1,
+          "otw": null,
+          "otl": null,
+          "losses": 0,
+          "record": "1-?-?-0"
         },
         {
           "team": "Montréal Victoire",
@@ -86,7 +96,12 @@
             "diff": "+4",
             "streak": "L1"
           },
-          "rank": 3
+          "rank": 3,
+          "wins": 2,
+          "otw": null,
+          "otl": null,
+          "losses": 1,
+          "record": "2-?-?-1"
         },
         {
           "team": "New York Sirens",
@@ -102,7 +117,12 @@
             "diff": "+3",
             "streak": "W1"
           },
-          "rank": 4
+          "rank": 4,
+          "wins": 2,
+          "otw": null,
+          "otl": null,
+          "losses": 1,
+          "record": "2-?-?-1"
         },
         {
           "team": "Ottawa Charge",
@@ -118,7 +138,12 @@
             "diff": "-3",
             "streak": "L1"
           },
-          "rank": 5
+          "rank": 5,
+          "wins": 0,
+          "otw": null,
+          "otl": null,
+          "losses": 2,
+          "record": "0-?-?-2"
         },
         {
           "team": "Hamilton Havoc",
@@ -134,7 +159,12 @@
             "diff": "-9",
             "streak": "W1"
           },
-          "rank": 6
+          "rank": 6,
+          "wins": 0,
+          "otw": null,
+          "otl": null,
+          "losses": 2,
+          "record": "0-?-?-2"
         }
       ]
     },
@@ -155,7 +185,12 @@
             "diff": "+1",
             "streak": "W2"
           },
-          "rank": 1
+          "rank": 1,
+          "wins": 2,
+          "otw": null,
+          "otl": null,
+          "losses": 0,
+          "record": "2-?-?-0"
         },
         {
           "team": "Seattle Torrent",
@@ -171,7 +206,12 @@
             "diff": "+7",
             "streak": "W2"
           },
-          "rank": 2
+          "rank": 2,
+          "wins": 2,
+          "otw": null,
+          "otl": null,
+          "losses": 1,
+          "record": "2-?-?-1"
         },
         {
           "team": "Minnesota Frost",
@@ -187,7 +227,12 @@
             "diff": "-1",
             "streak": "W1"
           },
-          "rank": 3
+          "rank": 3,
+          "wins": 2,
+          "otw": null,
+          "otl": null,
+          "losses": 2,
+          "record": "2-?-?-2"
         },
         {
           "team": "Vancouver Goldeneyes",
@@ -203,7 +248,12 @@
             "diff": "0",
             "streak": "L2"
           },
-          "rank": 4
+          "rank": 4,
+          "wins": 2,
+          "otw": null,
+          "otl": null,
+          "losses": 2,
+          "record": "2-?-?-2"
         },
         {
           "team": "Vegas Vanguards",
@@ -219,7 +269,12 @@
             "diff": "0",
             "streak": "L1"
           },
-          "rank": 5
+          "rank": 5,
+          "wins": 1,
+          "otw": null,
+          "otl": null,
+          "losses": 1,
+          "record": "1-?-?-1"
         },
         {
           "team": "San Jose Sea Lions",
@@ -235,7 +290,12 @@
             "diff": "-12",
             "streak": "L5"
           },
-          "rank": 6
+          "rank": 6,
+          "wins": 0,
+          "otw": null,
+          "otl": null,
+          "losses": 3,
+          "record": "0-?-?-3"
         }
       ]
     }
