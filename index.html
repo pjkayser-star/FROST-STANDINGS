@@ -95,7 +95,7 @@
 <script>
   // Snapshot written by pwhl_standings.py. If standings.json sits next to this
   // page and the page is served over http, the fresher file is used instead.
-  const EMBEDDED = __DATA__;
+  const EMBEDDED = {"league": "PWHL", "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings", "generated_at": "2026-12-20T13:43:54+00:00", "columns": [], "groups": []};
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
