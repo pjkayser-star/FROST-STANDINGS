@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWHL standings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #eef3f6;
+    --surface: #ffffff;
+    --ink: #14202b;
+    --muted: #5d6c7a;
+    --line: #d3dde5;
+    --blue: #1f4f9c;
+    --red: #c8102e;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ice: #0f171e;
+      --surface: #16212b;
+      --ink: #e8eef3;
+      --muted: #93a3b1;
+      --line: #2a3947;
+      --blue: #6d9be0;
+      --red: #ef4a63;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ice);
+    color: var(--ink);
+    font: 400 16px/1.5 "Barlow", system-ui, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 {
+    font: 700 clamp(2.4rem, 7vw, 3.6rem)/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .meta { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+  .meta a { color: var(--blue); }
+  h2 {
+    font: 600 1.25rem/1.2 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    margin: 32px 0 10px;
+  }
+  .wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 4px;
+  }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; }
+  th, td { padding: 10px 12px; text-align: right; white-space: nowrap; }
+  th {
+    font: 600 0.9rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  td { font: 500 1.05rem/1.2 "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+  tbody tr + tr td { border-top: 1px solid var(--line); }
+  th.team, td.team, th.rank, td.rank { text-align: left; }
+  td.rank { color: var(--muted); width: 2.5rem; }
+  td.team { font-weight: 600; }
+  td.team span { display: inline-flex; align-items: center; gap: 10px; }
+  td.team img { width: 26px; height: 26px; object-fit: contain; }
+  td.pts { font-weight: 700; color: var(--red); }
+  .empty {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    padding: 20px;
+    border-radius: 4px;
+    max-width: 60ch;
+  }
+  .empty p { margin: 0 0 8px; }
+  .empty p:last-child { margin: 0; color: var(--muted); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PWHL standings</h1>
+  <p class="meta" id="meta">Loading standings…</p>
+  <div id="out"></div>
+</main>
+
+<script>
+  // Snapshot written by pwhl_standings.py. If standings.json sits next to this
+  // page and the page is served over http, the fresher file is used instead.
+  const EMBEDDED = {"league": "PWHL", "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings", "generated_at": "2026-12-20T04:13:33+00:00", "columns": [], "groups": []};
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  async function load() {
+    try {
+      const res = await fetch("standings.json", { cache: "no-store" });
+      if (res.ok) return await res.json();
+    } catch (e) { /* file:// or offline: use the snapshot */ }
+    return EMBEDDED;
+  }
+
+  function render(data) {
+    const meta = document.getElementById("meta");
+    const out = document.getElementById("out");
+    const when = new Date(data.generated_at);
+    meta.innerHTML = "Updated " + esc(when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })) +
+      ' · <a href="standings.json">Download JSON</a>';
+
+    if (!data.groups.length) {
+      out.innerHTML = '<div class="empty"><p>No standings to show yet.</p>' +
+        "<p>ESPN’s feed has no PWHL data right now. Run <code>python pwhl_standings.py</code> again to refresh.</p></div>";
+      return;
+    }
+
+    out.innerHTML = data.groups.map((g) => {
+      const head = '<th class="rank">#</th><th class="team">Team</th>' +
+        data.columns.map((c) => "<th>" + esc(c.label) + "</th>").join("");
+      const rows = g.teams.map((t) => {
+        const logo = t.logo ? '<img src="' + esc(t.logo) + '" alt="" loading="lazy">' : "";
+        const cells = data.columns.map((c) =>
+          '<td class="' + (c.key === "pts" ? "pts" : "") + '">' + esc(t.stats[c.key] ?? "–") + "</td>").join("");
+        return '<tr><td class="rank">' + t.rank + '</td><td class="team"><span>' + logo + esc(t.team) +
+          "</span></td>" + cells + "</tr>";
+      }).join("");
+      const title = data.groups.length > 1 ? "<h2>" + esc(g.name) + "</h2>" : "";
+      return title + '<div class="wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + rows + "</tbody></table></div>";
+    }).join("");
+  }
+
+  load().then(render);
+</script>
+</body>
+</html>
