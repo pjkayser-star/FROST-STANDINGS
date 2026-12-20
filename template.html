@@ -112,7 +112,7 @@
     const out = document.getElementById("out");
     const when = new Date(data.generated_at);
     meta.innerHTML = "Updated " + esc(when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })) +
-      ' · <a href="standings.json">Download JSON</a>';
+      ' · <a href="standings.json">Download JSON</a> · <a href="rosters.html">Rosters</a>';
 
     if (!data.groups.length) {
       out.innerHTML = '<div class="empty"><p>No standings to show yet.</p>' +
