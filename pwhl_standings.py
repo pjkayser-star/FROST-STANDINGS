@@ -23,8 +23,8 @@ COLUMNS = [
     ("gp", "GP", ["gamesPlayed"]),
     ("w", "W", ["wins"]),
     ("rw", "RW", ["regulationWins"]),
-    ("otw", "OTW", ["overtimeWins", "otWins"]),
-    ("otl", "OTL", ["otLosses", "overtimeLosses"]),
+    ("otw", "OTW", ["otwins", "overtimewins"]),
+    ("otl", "OTL", ["otlosses", "overtimelosses"]),
     ("l", "L", ["losses"]),
     ("pts", "PTS", ["points"]),
     ("gf", "GF", ["pointsFor", "goalsFor"]),
@@ -54,7 +54,8 @@ def to_int(value):
 
 def parse_entry(entry):
     team = entry.get("team", {})
-    stats = {s.get("name"): s for s in entry.get("stats", []) if s.get("name")}
+    # names are matched case-insensitively (ESPN uses e.g. OTWINS, OTLOSSES)
+    stats = {s["name"].lower(): s for s in entry.get("stats", []) if s.get("name")}
     row = {
         "team": team.get("displayName") or team.get("name") or "Unknown",
         "abbr": team.get("abbreviation", ""),
@@ -64,10 +65,11 @@ def parse_entry(entry):
     }
     for key, _label, names in COLUMNS:
         for name in names:
+            name = name.lower()
             if name in stats:
                 row["stats"][key] = stats[name].get("displayValue", "")
                 break
-    seed = stats.get("playoffSeed") or stats.get("rank")
+    seed = stats.get("playoffseed") or stats.get("rank")
     row["_seed"] = num(seed) if seed else None
     return row
 
