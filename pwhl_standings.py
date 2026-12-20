@@ -45,6 +45,13 @@ def num(stat):
     return v if isinstance(v, (int, float)) else None
 
 
+def to_int(value):
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return None
+
+
 def parse_entry(entry):
     team = entry.get("team", {})
     stats = {s.get("name"): s for s in entry.get("stats", []) if s.get("name")}
@@ -92,6 +99,16 @@ def normalize(raw):
             t["rank"] = i
             t.pop("_sort")
             t.pop("_seed")
+            s = t["stats"]
+            t["wins"] = to_int(s.get("w"))
+            t["otw"] = to_int(s.get("otw"))
+            t["otl"] = to_int(s.get("otl"))
+            t["losses"] = to_int(s.get("l"))
+            # W-OTW-OTL-L, with ? for anything ESPN didn't supply
+            t["record"] = "-".join(
+                "?" if v is None else str(v)
+                for v in (t["wins"], t["otw"], t["otl"], t["losses"])
+            )
         groups_out.append({"name": name, "teams": teams})
 
     present = {k for g in groups_out for t in g["teams"] for k in t["stats"]}
