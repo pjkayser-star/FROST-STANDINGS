@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-20T18:32:20+00:00",
+  "generated_at": "2026-12-20T20:45:18+00:00",
   "columns": [
     {
       "key": "gp",
@@ -69,6 +69,8 @@
           "otw": 1,
           "otl": 0,
           "losses": 1,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\BOS.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\BOS.png",
           "record": "2-1-0-1"
         },
         {
@@ -92,6 +94,8 @@
           "otw": 1,
           "otl": 1,
           "losses": 0,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\TOR.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\TOR.png",
           "record": "1-1-1-0"
         },
         {
@@ -105,9 +109,9 @@
             "otl": "0",
             "l": "1",
             "pts": "6",
-            "gf": "7",
-            "ga": "3",
-            "diff": "+4",
+            "gf": "10",
+            "ga": "7",
+            "diff": "+3",
             "streak": "L1"
           },
           "rank": 3,
@@ -115,6 +119,8 @@
           "otw": 0,
           "otl": 0,
           "losses": 1,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MTL.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MTL.png",
           "record": "2-0-0-1"
         },
         {
@@ -138,6 +144,8 @@
           "otw": 0,
           "otl": 0,
           "losses": 1,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\NY.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\NY.png",
           "record": "2-0-0-1"
         },
         {
@@ -161,6 +169,8 @@
           "otw": 2,
           "otl": 1,
           "losses": 2,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\OTT.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\OTT.png",
           "record": "0-2-1-2"
         },
         {
@@ -184,6 +194,8 @@
           "otw": 1,
           "otl": 1,
           "losses": 2,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\HAM.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\HAM.png",
           "record": "0-1-1-2"
         }
       ]
@@ -212,6 +224,8 @@
           "otw": 0,
           "otl": 1,
           "losses": 0,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\DET.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\DET.png",
           "record": "2-0-1-0"
         },
         {
@@ -235,6 +249,8 @@
           "otw": 0,
           "otl": 0,
           "losses": 1,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SEA.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SEA.png",
           "record": "2-0-0-1"
         },
         {
@@ -248,9 +264,9 @@
             "otl": "0",
             "l": "2",
             "pts": "6",
-            "gf": "7",
-            "ga": "8",
-            "diff": "-1",
+            "gf": "11",
+            "ga": "11",
+            "diff": "0",
             "streak": "W1"
           },
           "rank": 3,
@@ -258,6 +274,8 @@
           "otw": 0,
           "otl": 0,
           "losses": 2,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MIN.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MIN.png",
           "record": "2-0-0-2"
         },
         {
@@ -281,6 +299,8 @@
           "otw": 0,
           "otl": 0,
           "losses": 2,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\VAN.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\VAN.png",
           "record": "2-0-0-2"
         },
         {
@@ -304,6 +324,8 @@
           "otw": 1,
           "otl": 0,
           "losses": 1,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\VGS.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\VGS.png",
           "record": "1-1-0-1"
         },
         {
@@ -327,6 +349,8 @@
           "otw": 0,
           "otl": 2,
           "losses": 3,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SJ.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SJ.png",
           "record": "0-0-2-3"
         }
       ]
