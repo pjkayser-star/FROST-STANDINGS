@@ -81,6 +81,13 @@
   }
   ul { list-style: none; margin: 0; padding: 0; }
   li { padding: 2px 0; display: flex; align-items: baseline; gap: 8px; }
+  .num {
+    flex: 0 0 1.9em;
+    text-align: right;
+    color: var(--muted);
+    font: 600 0.95rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
   .tag {
     font: 600 0.7rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
     letter-spacing: 0.04em;
@@ -102,7 +109,7 @@
   <h1>PWHL rosters</h1>
   <p class="meta" id="meta"></p>
   <div class="controls">
-    <input id="q" type="search" placeholder="Search players" aria-label="Search players">
+    <input id="q" type="search" placeholder="Search by name or #number" aria-label="Search players">
     <select id="team" aria-label="Team"><option value="">All teams</option></select>
     <select id="pos" aria-label="Position">
       <option value="">All positions</option>
@@ -134,9 +141,9 @@
   const posSel = document.getElementById("pos");
 
   document.getElementById("meta").innerHTML =
-    "Opening-night rosters published by each team on " +
+    "Compiled " +
     esc(new Date(DATA.as_of + "T12:00:00").toLocaleDateString([], { dateStyle: "long" })) +
-    ". This is a snapshot, so later trades, signings and injuries aren’t reflected. " +
+    " from each team’s official 2026-27 roster sheet. This is a snapshot, so later trades, signings and injuries aren’t reflected. " +
     '<a href="index.html">Standings</a> · <a href="rosters.json">Download JSON</a>';
 
   DATA.teams.forEach((t) => {
@@ -152,14 +159,16 @@
     let shown = 0, teams = 0;
     const html = DATA.teams.filter((t) => !teamSel.value || t.abbr === teamSel.value).map((t) => {
       const sections = GROUPS.filter(([p]) => !posSel.value || posSel.value === p).map(([p, label]) => {
-        const rows = t.players.filter((pl) => pl.position === p && (!term || fold(pl.name).includes(term)));
+        const rows = t.players.filter((pl) => pl.position === p &&
+          (!term || fold(pl.name).includes(term) || (pl.number !== null && ("#" + pl.number) === term)));
         if (!rows.length) return "";
         shown += rows.length;
         const items = rows.map((pl) => {
           let tags = "";
           if (pl.draft_pick_2026) tags += '<span class="tag">Draft</span>';
           if (STATUS[pl.status]) tags += '<span class="tag status">' + STATUS[pl.status] + "</span>";
-          return "<li><span>" + esc(pl.name) + "</span>" + tags + "</li>";
+          const num = pl.number === null ? "" : '<span class="num">' + pl.number + "</span>";
+          return "<li>" + num + "<span>" + esc(pl.name) + "</span>" + tags + "</li>";
         }).join("");
         return "<h3>" + label + "</h3><ul>" + items + "</ul>";
       }).join("");
