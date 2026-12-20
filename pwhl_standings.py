@@ -106,6 +106,10 @@ def normalize(raw):
             t["otw"] = to_int(s.get("otw"))
             t["otl"] = to_int(s.get("otl"))
             t["losses"] = to_int(s.get("l"))
+            # Local image paths built from the team tricode (ESPN's abbreviation)
+            code = t["abbr"]
+            t["color_path"] = rf"D:\PWHL 24\Images\TEAM COLORS\{code}.png" if code else None
+            t["logo_path"] = rf"D:\PWHL 24\Images\PWHL LOGOS\WORD LOGOS\{code}.png" if code else None
             # W-OTW-OTL-L, with ? for anything ESPN didn't supply
             t["record"] = "-".join(
                 "?" if v is None else str(v)
