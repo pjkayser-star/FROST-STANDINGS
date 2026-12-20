@@ -2,10 +2,11 @@
 """Build rosters.json + rosters.html from the hand-checked files in rosters_raw/.
 
 Each team file is a plain-text copy of the roster the team published on thepwhl.com
-(Dec 4, 2026 opening rosters). To update after a trade or signing, edit the team's
+(Dec 4, 2026 opening rosters), updated from each team's official roster sheet (Dec 20, 2026). To update after a trade or signing, edit the team's
 .txt file and run:  python build_rosters.py
 
-Player line format:   Name [*] [^] [| status:ltir|leave] [| note:text]
+Player line format:   Name [*] [^] [| #12] [| status:ltir|leave] [| note:text]
+  #12 = jersey number (optional; players without one are simply left blank)
   *  = returning to the team (established teams) / PWHL experience (expansion teams)
   ^  = 2026 PWHL Draft pick
 """
@@ -16,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 RAW = HERE / "rosters_raw"
-AS_OF = "2026-12-04"
+AS_OF = "2026-12-20"
 EXPANSION = {"HAM", "SJ", "LV", "DET"}  # '*' means PWHL experience on these pages
 POS = {"forwards": "F", "defenders": "D", "goaltenders": "G", "ltir": None}
 
@@ -26,9 +27,11 @@ def parse_player(line, pos, abbr):
     head, extras = parts[0], parts[1:]
     m = re.match(r"^(.*?)\s*([*^]*)$", head)
     name, marks = m.group(1).strip(), m.group(2)
-    status, note = "active", None
+    status, note, number = "active", None, None
     for e in extras:
-        if e.startswith("status:"):
+        if re.fullmatch(r"#\d{1,2}", e):
+            number = int(e[1:])
+        elif e.startswith("status:"):
             status = e.split(":", 1)[1]
         elif e.startswith("note:"):
             note = e.split(":", 1)[1]
@@ -41,6 +44,7 @@ def parse_player(line, pos, abbr):
     experience = None if (abbr not in EXPANSION or unknown) else star
     player = {
         "name": name,
+        "number": number,
         "position": pos,
         "returning_to_team": returning,
         "pwhl_experience": experience,
@@ -97,7 +101,8 @@ def main():
         "league": "PWHL",
         "season": "2026-27",
         "as_of": AS_OF,
-        "note": "Snapshot of the opening-night rosters each team published on Dec 4, 2026. "
+        "note": "Compiled Dec 20, 2026 from each team's official 2026-27 roster sheet (numbers, injured "
+                "reserve and leave status) plus the Dec 4 roster announcements (draft-pick and returning flags). "
                 "Later trades, signings and injuries are not reflected.",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "teams": teams,
@@ -110,7 +115,8 @@ def main():
     print(f"Wrote rosters.json and rosters.html ({len(teams)} teams, {total} players).")
     for t in teams:
         c = t["counts"]
-        print(f"  {t['abbr']:<4}{c['forwards']}F {c['defenders']}D {c['goaltenders']}G  active {c['active']}  total {c['total']}")
+        nums = sum(p["number"] is not None for p in t["players"])
+        print(f"  {t['abbr']:<4}{c['forwards']}F {c['defenders']}D {c['goaltenders']}G  active {c['active']}  total {c['total']}  numbers {nums}/{c['total']}")
 
 
 if __name__ == "__main__":
