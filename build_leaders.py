@@ -259,7 +259,460 @@ def base_row(player, fallback_rank):
         "team": first_value(
             player, "team_name", "team_full_name"
         ),
-        "team": first_value(
-    player,
-    "team_name",
-    "team_full_name"
+        "team_code": team_code,
+        "number": to_int(first_value(
+            player,
+            "jersey_number",
+            "jersey",
+            "sweater_number"
+        )),
+        "position": first_value(
+            player,
+            "position",
+            "position_code"
+        ),
+        "games_played": to_int(first_value(
+            player,
+            "games_played",
+            "games",
+            "gp"
+        )),
+        "highlight": team_code == HIGHLIGHT_TEAM["code"]
+    }
+
+    photo = first_value(
+        player,
+        "photo",
+        "player_photo",
+        "image",
+        "headshot"
+    )
+
+    if photo:
+        row["photo"] = photo
+
+    return row
+
+
+def section(key, title, rows):
+    return {
+        "key": key,
+        "title": title,
+        "has_highlight": any(
+            row["highlight"] for row in rows[:LEADERS_SHOWN]
+        ),
+        "rows": rows
+    }
+
+
+def sort_players(players, key):
+    """Sort a statistical category by its actual numeric value."""
+
+    reverse = key not in (
+        "goals_against_average",
+        "gaa"
+    )
+
+    return sorted(
+        players,
+        key=lambda player: (
+            number(player.get(key)) is not None,
+            number(player.get(key)) or 0
+        ),
+        reverse=reverse
+    )
+
+
+def build_combined_tab(tab_id, title, raw):
+    combined = get_players(raw, "combined")
+
+    sections = []
+
+    for key, players in combined.items():
+
+        if not isinstance(players, list):
+            continue
+
+        sorted_players = sort_players(players, key)
+
+        rows = []
+
+        for rank, player in enumerate(sorted_players, 1):
+
+            row = base_row(player, rank)
+
+            value = first_value(
+                player,
+                key
+            )
+
+            row["value"] = (
+                str(value) if value is not None else "–"
+            )
+
+            rows.append(row)
+
+        if rows:
+            section_title = TITLES.get(
+                key,
+                key.replace("_", " ").capitalize()
+            )
+
+            sections.append(
+                section(key, section_title, rows)
+            )
+
+    if not sections:
+        raise ValueError(
+            f"No statistical categories found for {title}."
+        )
+
+    return {
+        "id": tab_id,
+        "title": title,
+        "type": "categories",
+        "sections": sections
+    }
+
+
+def build_scorers_tab(raw):
+    players = get_players(raw, "list")
+
+    if not players:
+        raise ValueError("Top scorers feed returned no players.")
+
+    players = sorted(
+        players,
+        key=lambda player: (
+            number(first_value(player, "points")) or 0,
+            number(first_value(player, "goals")) or 0,
+            number(first_value(player, "assists")) or 0
+        ),
+        reverse=True
+    )[:TOP_SCORERS_LIMIT]
+
+    rows = []
+
+    for rank, player in enumerate(players, 1):
+
+        row = base_row(player, rank)
+
+        row["rank"] = rank
+
+        row["stats"] = {}
+
+        for key, label in TABLE_COLUMNS:
+            value = first_value(player, key)
+            row["stats"][key] = value
+
+        rows.append(row)
+
+    return {
+        "id": "top-scorers",
+        "title": "Top scorers",
+        "type": "table",
+        "columns": [
+            {"key": key, "label": label}
+            for key, label in TABLE_COLUMNS
+        ],
+        "sections": [
+            section(
+                "topscorers",
+                "Top scorers by points",
+                rows
+            )
+        ]
+    }
+
+
+def build_tab(tab_id, title, kind, raw):
+
+    if kind == "combined":
+        return build_combined_tab(
+            tab_id,
+            title,
+            raw
+        )
+
+    if kind == "list":
+        return build_scorers_tab(raw)
+
+    raise ValueError(f"Unknown feed type: {kind}")
+
+
+def get_attribution(raw):
+    kit = raw.get("SiteKit", {})
+
+    attribution = (
+        kit.get("Copyright")
+        or raw.get("Copyright")
+        or {}
+    )
+
+    if not isinstance(attribution, dict):
+        return {}
+
+    return attribution
+
+
+def build_data(input_dir=None, key=None):
+
+    tabs = []
+    attribution = {}
+
+    for tab_id, title, kind, params, filename in FEEDS:
+
+        print(f"Fetching {title}...")
+
+        if input_dir:
+            path = Path(input_dir) / filename
+
+            if not path.exists():
+                raise FileNotFoundError(
+                    f"Missing input file: {path}"
+                )
+
+            raw = json.loads(
+                path.read_text(encoding="utf-8")
+            )
+
+        else:
+            raw = fetch(params, key)
+
+        tab = build_tab(
+            tab_id,
+            title,
+            kind,
+            raw
+        )
+
+        tabs.append(tab)
+
+        if not attribution:
+            attribution = get_attribution(raw)
+
+        total = sum(
+            len(s["rows"]) for s in tab["sections"]
+        )
+
+        print(
+            f"  {title}: {len(tab['sections'])} sections, "
+            f"{total} player entries"
+        )
+
+    return {
+        "league": "PWHL",
+        "season_id": SEASON_ID,
+        "generated_at": datetime.now(
+            timezone.utc
+        ).isoformat(timespec="seconds"),
+        "highlight_team": HIGHLIGHT_TEAM,
+        "attribution": {
+            "text": attribution.get(
+                "required_copyright",
+                DEFAULT_ATTRIBUTION["text"]
+            ),
+            "link": attribution.get(
+                "required_link",
+                DEFAULT_ATTRIBUTION["link"]
+            ),
+            "powered_by": attribution.get(
+                "powered_by",
+                DEFAULT_ATTRIBUTION["powered_by"]
+            ),
+            "powered_by_url": attribution.get(
+                "powered_by_url",
+                DEFAULT_ATTRIBUTION["powered_by_url"]
+            )
+        },
+        "tabs": tabs
+    }
+
+
+def replace_embedded_data(html, data):
+    """Support both __DATA__ templates and the existing EMBEDDED variable."""
+
+    embedded = json.dumps(
+        data,
+        ensure_ascii=False
+    ).replace("</", "<\\/")
+
+    if "__DATA__" in html:
+        return html.replace("__DATA__", embedded)
+
+    marker = "const EMBEDDED"
+
+    start = html.find(marker)
+
+    if start < 0:
+        raise ValueError(
+            "HTML must contain __DATA__ or const EMBEDDED."
+        )
+
+    equals = html.find("=", start)
+
+    if equals < 0:
+        raise ValueError("Could not find EMBEDDED assignment.")
+
+    opening = html.find("{", equals)
+
+    if opening < 0:
+        raise ValueError("Could not find embedded JSON object.")
+
+    depth = 0
+    in_string = False
+    escaped = False
+    closing = None
+
+    for index in range(opening, len(html)):
+        char = html[index]
+
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+
+            if depth == 0:
+                closing = index + 1
+                break
+
+    if closing is None:
+        raise ValueError("Could not locate end of embedded JSON.")
+
+    return (
+        html[:opening]
+        + embedded
+        + html[closing:]
+    )
+
+
+def write_files(data):
+
+    json_path = HERE / "leaders.json"
+
+    html_path = HERE / "leaders.html"
+
+    template_path = HERE / "leaders_template.html"
+
+    # Prefer a separate template if one exists.
+    # Otherwise use the existing leaders.html.
+    source_path = (
+        template_path
+        if template_path.exists()
+        else html_path
+    )
+
+    if not source_path.exists():
+        raise FileNotFoundError(
+            "Could not find leaders_template.html or leaders.html."
+        )
+
+    html_template = source_path.read_text(
+        encoding="utf-8"
+    )
+
+    # Validate and prepare HTML before replacing files.
+    generated_html = replace_embedded_data(
+        html_template,
+        data
+    )
+
+    generated_json = json.dumps(
+        data,
+        indent=2,
+        ensure_ascii=False
+    )
+
+    # Write temporary files first.
+    json_tmp = HERE / "leaders.json.tmp"
+    html_tmp = HERE / "leaders.html.tmp"
+
+    json_tmp.write_text(
+        generated_json,
+        encoding="utf-8"
+    )
+
+    html_tmp.write_text(
+        generated_html,
+        encoding="utf-8"
+    )
+
+    # Replace outputs only after both are successfully generated.
+    json_tmp.replace(json_path)
+    html_tmp.replace(html_path)
+
+    print("\nSuccessfully generated:")
+    print("  leaders.json")
+    print("  leaders.html")
+
+
+def main():
+
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--input-dir",
+        help="Read saved HockeyTech feeds instead of fetching live."
+    )
+
+    args = parser.parse_args()
+
+    key = os.environ.get("HOCKEYTECH_KEY")
+
+    if not args.input_dir and not key:
+        sys.exit(
+            "ERROR: HOCKEYTECH_KEY environment variable is missing."
+        )
+
+    try:
+
+        data = build_data(
+            input_dir=args.input_dir,
+            key=key
+        )
+
+        print("\nLeaderboard summary:")
+
+        for tab in data["tabs"]:
+
+            frost_sections = sum(
+                s["has_highlight"]
+                for s in tab["sections"]
+            )
+
+            players = sum(
+                len(s["rows"])
+                for s in tab["sections"]
+            )
+
+            print(
+                f"  {tab['title']}: "
+                f"{players} entries, "
+                f"{frost_sections} Frost-highlighted sections"
+            )
+
+        write_files(data)
+
+    except Exception as exc:
+
+        print(
+            f"\nERROR: {type(exc).__name__}: {exc}",
+            file=sys.stderr
+        )
+
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
