@@ -20,7 +20,7 @@ jobs:
 
       - name: Fetch leaders
         env:
-          HOCKEYTECH_KEY: ${{ secrets.HOCKEYTECH_KEY }}
+          HOCKEYTECH_KEY: $446521baf8c38984
         run: python build_leaders.py
 
       - name: Commit changes
