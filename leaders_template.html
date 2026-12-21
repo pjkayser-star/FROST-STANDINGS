@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWHL leaders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #eef3f6;
+    --surface: #ffffff;
+    --ink: #14202b;
+    --muted: #5d6c7a;
+    --line: #d3dde5;
+    --blue: #1f4f9c;
+    --red: #c8102e;
+    --frost: #4b2a8f;
+    --frost-ink: #ffffff;
+    --frost-tint: rgba(75, 42, 143, 0.10);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ice: #0f171e;
+      --surface: #16212b;
+      --ink: #e8eef3;
+      --muted: #93a3b1;
+      --line: #2a3947;
+      --blue: #6d9be0;
+      --red: #ef4a63;
+      --frost: #8a5fe0;
+      --frost-ink: #ffffff;
+      --frost-tint: rgba(167, 139, 250, 0.16);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ice);
+    color: var(--ink);
+    font: 400 16px/1.5 "Barlow", system-ui, sans-serif;
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 {
+    font: 700 clamp(2.4rem, 7vw, 3.6rem)/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .meta { color: var(--muted); margin: 0 0 22px; font-size: 0.95rem; max-width: 70ch; }
+  .meta a, .credit a { color: var(--blue); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .tabs button {
+    font: 600 1.05rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-bottom: 3px solid var(--line);
+    border-radius: 4px;
+    padding: 12px 18px;
+    cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--blue); color: var(--blue); }
+  .hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 18px; }
+  .key {
+    display: inline-block; vertical-align: -2px;
+    width: 12px; height: 12px; margin-right: 4px;
+    background: var(--frost); border-radius: 2px;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 4px;
+    padding: 14px 16px 12px;
+  }
+  .card.hl { border-top-color: var(--frost); }
+  h2 {
+    font: 600 1.3rem/1.1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    margin: 0 0 8px;
+  }
+  h2 .title.hl {
+    display: inline-block;
+    background: var(--frost);
+    color: var(--frost-ink);
+    padding: 3px 9px;
+    border-radius: 3px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: 1.4rem 32px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px;
+    border-top: 1px solid var(--line);
+    border-left: 3px solid transparent;
+  }
+  li.hl { background: var(--frost-tint); border-left-color: var(--frost); }
+  .rank { color: var(--muted); font: 600 0.95rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif; text-align: right; }
+  .photo { width: 32px; height: 32px; border-radius: 50%; background: var(--line); object-fit: cover; }
+  .who { min-width: 0; }
+  .who .name { font-weight: 500; line-height: 1.15; }
+  li.hl .name { font-weight: 700; }
+  .who .sub { color: var(--muted); font-size: 0.8rem; line-height: 1.2; }
+  .val { font: 700 1.2rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+
+  .wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 4px;
+  }
+  .wrap.hl { border-top-color: var(--frost); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  th, td { padding: 8px 10px; text-align: right; white-space: nowrap; }
+  th {
+    font: 600 0.9rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  td { font: 500 1.02rem/1.2 "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+  tbody tr + tr td { border-top: 1px solid var(--line); }
+  th.l, td.l { text-align: left; }
+  td.pts { font-weight: 700; color: var(--red); }
+  tr.hl td { background: var(--frost-tint); }
+  tr.hl td.l:first-child { box-shadow: inset 3px 0 0 var(--frost); }
+  tr.hl td.name { font-weight: 700; }
+  .more {
+    margin-top: 12px;
+    font: 600 1rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    color: var(--blue); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; cursor: pointer;
+  }
+  .empty {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    padding: 20px;
+    border-radius: 4px;
+    max-width: 60ch;
+  }
+  .empty p { margin: 0 0 8px; }
+  .empty p:last-child { margin: 0; color: var(--muted); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+  .credit { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PWHL leaders</h1>
+  <p class="meta" id="meta">Loading leaders…</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Leader boards"></div>
+  <p class="hint"><span class="key"></span>A highlighted title or row means a Minnesota Frost player is in that top 5. Use the tabs or the left and right arrow keys to flip through.</p>
+  <div id="out" role="tabpanel"></div>
+  <p class="credit" id="credit"></p>
+</main>
+
+<script>
+  // Snapshot written by build_leaders.py. If leaders.json sits next to this page and the
+  // page is served over http, the fresher file is used instead.
+  const EMBEDDED = __DATA__;
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let DATA = null;
+  let current = 0;
+  let showAll = false;
+
+  async function load() {
+    try {
+      const res = await fetch("leaders.json", { cache: "no-store" });
+      if (res.ok) return await res.json();
+    } catch (e) { /* file:// or offline: use the snapshot */ }
+    return EMBEDDED;
+  }
+
+  function personLine(r) {
+    const bits = [r.team_code];
+    if (r.number !== null && r.number !== undefined) bits.push("#" + r.number);
+    if (r.position) bits.push(r.position);
+    if (r.games_played !== null && r.games_played !== undefined) bits.push(r.games_played + " GP");
+    return bits.filter(Boolean).join(" · ");
+  }
+
+  function renderCategories(tab) {
+    return '<div class="grid">' + tab.sections.map((s) => {
+      const items = s.rows.map((r) => {
+        const photo = r.photo
+          ? '<img class="photo" src="' + esc(r.photo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+          : '<span class="photo"></span>';
+        return '<li class="' + (r.highlight ? "hl" : "") + '"><span class="rank">' + esc(r.rank) + "</span>" + photo +
+          '<span class="who"><div class="name">' + esc(r.name) + '</div><div class="sub">' + esc(personLine(r)) +
+          "</div></span>" + '<span class="val">' + esc(r.value) + "</span></li>";
+      }).join("");
+      return '<section class="card ' + (s.has_highlight ? "hl" : "") + '"><h2><span class="title ' +
+        (s.has_highlight ? "hl" : "") + '">' + esc(s.title) + "</span></h2><ol>" + items + "</ol></section>";
+    }).join("") + "</div>";
+  }
+
+  function renderTable(tab) {
+    const s = tab.sections[0];
+    const limit = showAll ? s.rows.length : 25;
+    const head = '<th class="l">#</th><th class="l">Player</th><th class="l">Team</th>' +
+      tab.columns.map((c) => "<th>" + esc(c.label) + "</th>").join("");
+    const body = s.rows.slice(0, limit).map((r) => {
+      const cells = tab.columns.map((c) =>
+        '<td class="' + (c.key === "points" ? "pts" : "") + '">' + esc(r.stats[c.key] ?? "–") + "</td>").join("");
+      return '<tr class="' + (r.highlight ? "hl" : "") + '"><td class="l">' + esc(r.rank) + '</td><td class="l name">' +
+        esc(r.name) + '</td><td class="l">' + esc(r.team_code) + "</td>" + cells + "</tr>";
+    }).join("");
+    const more = s.rows.length > 25
+      ? '<button class="more" id="more">' + (showAll ? "Show top 25" : "Show all " + s.rows.length) + "</button>" : "";
+    return '<div class="card ' + (s.has_highlight ? "hl" : "") + '" style="padding-bottom:16px"><h2><span class="title ' +
+      (s.has_highlight ? "hl" : "") + '">' + esc(s.title) + '</span></h2><div class="wrap ' + (s.has_highlight ? "hl" : "") +
+      '"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>" + more + "</div>";
+  }
+
+  function render() {
+    const out = document.getElementById("out");
+    const tab = DATA.tabs[current];
+    const filled = tab && tab.sections.some((s) => s.rows.length);
+    if (!filled) {
+      out.innerHTML = '<div class="empty"><p>No leaders to show yet.</p>' +
+        "<p>The feed returned no players for this board. Run <code>python build_leaders.py</code> again to refresh.</p></div>";
+    } else {
+      out.innerHTML = tab.type === "table" ? renderTable(tab) : renderCategories(tab);
+      const more = document.getElementById("more");
+      if (more) more.addEventListener("click", () => { showAll = !showAll; render(); });
+    }
+    document.querySelectorAll("#tabs button").forEach((b, i) => {
+      b.setAttribute("aria-selected", i === current ? "true" : "false");
+      b.tabIndex = i === current ? 0 : -1;
+    });
+    out.setAttribute("aria-labelledby", "tab-" + tab.id);
+  }
+
+  function select(i, updateHash = true) {
+    current = (i + DATA.tabs.length) % DATA.tabs.length;
+    showAll = false;
+    if (updateHash) history.replaceState(null, "", "#" + DATA.tabs[current].id);
+    render();
+  }
+
+  function init(data) {
+    DATA = data;
+    const when = new Date(data.generated_at);
+    const meta = document.getElementById("meta");
+    meta.innerHTML = "Updated " + esc(when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })) +
+      ' · <a href="index.html">Standings</a> · <a href="rosters.html">Rosters</a> · <a href="leaders.json">Download JSON</a>';
+    const a = data.attribution;
+    document.getElementById("credit").innerHTML = esc(a.text) + " (<a href=\"" + esc(a.link) + "\">leaguestat.com</a>). " +
+      '<a href="' + esc(a.powered_by_url) + '">' + esc(a.powered_by) + "</a>.";
+
+    const tabs = document.getElementById("tabs");
+    tabs.innerHTML = data.tabs.map((t, i) =>
+      '<button role="tab" id="tab-' + esc(t.id) + '" data-i="' + i + '">' + esc(t.title) + "</button>").join("");
+    tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(+b.dataset.i); });
+    document.addEventListener("keydown", (e) => {
+      if (e.target.closest("input, select, textarea")) return;
+      if (e.key === "ArrowRight") select(current + 1);
+      if (e.key === "ArrowLeft") select(current - 1);
+    });
+    const fromHash = () => data.tabs.findIndex((t) => "#" + t.id === location.hash);
+    window.addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && i !== current) select(i, false); });
+    select(Math.max(fromHash(), 0), false);
+  }
+
+  load().then(init);
+</script>
+</body>
+</html>

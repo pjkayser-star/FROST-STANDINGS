@@ -1,0 +1,84 @@
+{
+  "league": "PWHL",
+  "season_id": 11,
+  "generated_at": "2026-12-21T01:01:47+00:00",
+  "highlight_team": {
+    "code": "MIN",
+    "name": "Minnesota Frost"
+  },
+  "attribution": {
+    "text": "Official statistics provided by Professional Women's Hockey League",
+    "link": "http://leaguestat.com",
+    "powered_by": "Powered by HockeyTech.com",
+    "powered_by_url": "http://hockeytech.com"
+  },
+  "tabs": [
+    {
+      "id": "skater-leaders",
+      "title": "Skater leaders",
+      "type": "categories",
+      "sections": []
+    },
+    {
+      "id": "top-scorers",
+      "title": "Top scorers",
+      "type": "table",
+      "columns": [
+        {
+          "key": "games_played",
+          "label": "GP"
+        },
+        {
+          "key": "goals",
+          "label": "G"
+        },
+        {
+          "key": "assists",
+          "label": "A"
+        },
+        {
+          "key": "points",
+          "label": "PTS"
+        },
+        {
+          "key": "plus_minus",
+          "label": "+/-"
+        },
+        {
+          "key": "penalty_minutes",
+          "label": "PIM"
+        },
+        {
+          "key": "power_play_goals",
+          "label": "PPG"
+        },
+        {
+          "key": "game_winning_goals",
+          "label": "GWG"
+        },
+        {
+          "key": "shots",
+          "label": "S"
+        },
+        {
+          "key": "shooting_percentage",
+          "label": "S%"
+        }
+      ],
+      "sections": [
+        {
+          "key": "topscorers",
+          "title": "Top scorers by points",
+          "has_highlight": false,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "goalie-leaders",
+      "title": "Goalie leaders",
+      "type": "categories",
+      "sections": []
+    }
+  ]
+}
