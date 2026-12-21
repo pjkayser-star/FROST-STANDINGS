@@ -153,9 +153,8 @@ def first_value(player, *keys):
     return None
 
 
-
 def fetch(params, key):
-    """Fetch and validate a HockeyTech feed."""
+    """Fetch a HockeyTech feed."""
 
     query = {
         "feed": "modulekit",
@@ -170,57 +169,26 @@ def fetch(params, key):
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 PWHL-Leaders/1.0",
+            "User-Agent": "pwhl-leaders/1.1",
             "Accept": "application/json"
         }
     )
 
-    try:
-        with urllib.request.urlopen(request, timeout=45) as response:
-            status = response.status
-            content_type = response.headers.get("Content-Type", "")
-            raw = response.read().decode("utf-8-sig", errors="replace")
+    with urllib.request.urlopen(request, timeout=45) as response:
+        raw = response.read().decode("utf-8")
 
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(
-            f"HockeyTech HTTP error {exc.code}: {body[:500]}"
-        )
-
-    except urllib.error.URLError as exc:
-        raise RuntimeError(
-            f"Could not connect to HockeyTech: {exc.reason}"
-        )
-
-    if not raw.strip():
-        raise RuntimeError(
-            f"HockeyTech returned an empty response. HTTP {status}"
-        )
-
-    try:
-        data = json.loads(raw)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(
-            f"HockeyTech did not return valid JSON. "
-            f"HTTP status: {status}. "
-            f"Content-Type: {content_type}. "
-            f"Response begins: {raw[:500]!r}"
-        ) from exc
+    data = json.loads(raw)
 
     if not isinstance(data, dict):
-        raise RuntimeError(
-            "HockeyTech response was not a JSON object."
-        )
+        raise ValueError("HockeyTech returned an unexpected response.")
 
-    if "SiteKit" not in data:
-        raise RuntimeError(
-            f"HockeyTech response is missing SiteKit. "
-            f"Response keys: {list(data.keys())}. "
-            f"Response: {str(data)[:500]}"
+    if data.get("SiteKit") is None:
+        raise ValueError(
+            "Response does not contain SiteKit. "
+            "Check the API key, feed parameters, and season."
         )
 
     return data
-
 
 
 def get_players(raw, kind):
