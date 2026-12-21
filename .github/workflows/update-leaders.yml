@@ -2,8 +2,8 @@ name: Update leaders
 
 on:
   schedule:
-    - cron: "30 */6 * * *"   # every 6 hours (UTC), offset from the standings job
-  workflow_dispatch:         # lets you run it by hand from the Actions tab
+    - cron: "30 */6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -11,6 +11,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -18,9 +19,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # TEMPORARY DIAGNOSTIC STEP
+      - name: Check API key configuration
+        env:
+          HOCKEYTECH_KEY: ${{ secrets.HOCKEYTECH_KEY }}
+        run: |
+          python -c "import os; k=os.environ.get('HOCKEYTECH_KEY',''); print('Key length:', len(k)); print('Has leading/trailing whitespace:', k != k.strip()); print('Key present:', bool(k))"
+
+      # FETCH LEADERS
       - name: Fetch leaders
         env:
-          HOCKEYTECH_KEY: $446521baf8c38984
+          HOCKEYTECH_KEY: ${{ secrets.HOCKEYTECH_KEY }}
         run: python build_leaders.py
 
       - name: Commit changes
