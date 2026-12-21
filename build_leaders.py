@@ -259,4 +259,7 @@ def base_row(player, fallback_rank):
         "team": first_value(
             player, "team_name", "team_full_name"
         ),
-        "team
+        "team": first_value(
+    player,
+    "team_name",
+    "team_full_name"
