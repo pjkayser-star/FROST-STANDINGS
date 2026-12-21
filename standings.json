@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-20T20:45:18+00:00",
+  "generated_at": "2026-12-21T00:33:39+00:00",
   "columns": [
     {
       "key": "gp",
@@ -74,56 +74,6 @@
           "record": "2-1-0-1"
         },
         {
-          "team": "Toronto Sceptres",
-          "abbr": "TOR",
-          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135285.png",
-          "stats": {
-            "gp": "3",
-            "w": "1",
-            "otw": "1",
-            "otl": "1",
-            "l": "0",
-            "pts": "6",
-            "gf": "14",
-            "ga": "6",
-            "diff": "+8",
-            "streak": "L1"
-          },
-          "rank": 2,
-          "wins": 1,
-          "otw": 1,
-          "otl": 1,
-          "losses": 0,
-          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\TOR.png",
-          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\TOR.png",
-          "record": "1-1-1-0"
-        },
-        {
-          "team": "Montréal Victoire",
-          "abbr": "MTL",
-          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135282.png",
-          "stats": {
-            "gp": "3",
-            "w": "2",
-            "otw": "0",
-            "otl": "0",
-            "l": "1",
-            "pts": "6",
-            "gf": "10",
-            "ga": "7",
-            "diff": "+3",
-            "streak": "L1"
-          },
-          "rank": 3,
-          "wins": 2,
-          "otw": 0,
-          "otl": 0,
-          "losses": 1,
-          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MTL.png",
-          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MTL.png",
-          "record": "2-0-0-1"
-        },
-        {
           "team": "New York Sirens",
           "abbr": "NY",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135283.png",
@@ -139,7 +89,7 @@
             "diff": "+3",
             "streak": "W1"
           },
-          "rank": 4,
+          "rank": 2,
           "wins": 2,
           "otw": 0,
           "otl": 0,
@@ -147,6 +97,56 @@
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\NY.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\NY.png",
           "record": "2-0-0-1"
+        },
+        {
+          "team": "Toronto Sceptres",
+          "abbr": "TOR",
+          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135285.png",
+          "stats": {
+            "gp": "4",
+            "w": "1",
+            "otw": "1",
+            "otl": "1",
+            "l": "1",
+            "pts": "6",
+            "gf": "17",
+            "ga": "11",
+            "diff": "+6",
+            "streak": "L2"
+          },
+          "rank": 3,
+          "wins": 1,
+          "otw": 1,
+          "otl": 1,
+          "losses": 1,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\TOR.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\TOR.png",
+          "record": "1-1-1-1"
+        },
+        {
+          "team": "Montréal Victoire",
+          "abbr": "MTL",
+          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135282.png",
+          "stats": {
+            "gp": "4",
+            "w": "2",
+            "otw": "0",
+            "otl": "0",
+            "l": "2",
+            "pts": "6",
+            "gf": "10",
+            "ga": "8",
+            "diff": "+2",
+            "streak": "L2"
+          },
+          "rank": 4,
+          "wins": 2,
+          "otw": 0,
+          "otl": 0,
+          "losses": 2,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MTL.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MTL.png",
+          "record": "2-0-0-2"
         },
         {
           "team": "Ottawa Charge",
@@ -204,6 +204,31 @@
       "name": "Western Conference",
       "teams": [
         {
+          "team": "Minnesota Frost",
+          "abbr": "MIN",
+          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135284.png",
+          "stats": {
+            "gp": "5",
+            "w": "3",
+            "otw": "0",
+            "otl": "0",
+            "l": "2",
+            "pts": "9",
+            "gf": "12",
+            "ga": "11",
+            "diff": "+1",
+            "streak": "W2"
+          },
+          "rank": 1,
+          "wins": 3,
+          "otw": 0,
+          "otl": 0,
+          "losses": 2,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MIN.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MIN.png",
+          "record": "3-0-0-2"
+        },
+        {
           "team": "Detroit Clutch",
           "abbr": "DET",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135287.png",
@@ -219,7 +244,7 @@
             "diff": "+1",
             "streak": "W2"
           },
-          "rank": 1,
+          "rank": 2,
           "wins": 2,
           "otw": 0,
           "otl": 1,
@@ -244,7 +269,7 @@
             "diff": "+7",
             "streak": "W2"
           },
-          "rank": 2,
+          "rank": 3,
           "wins": 2,
           "otw": 0,
           "otl": 0,
@@ -252,31 +277,6 @@
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SEA.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SEA.png",
           "record": "2-0-0-1"
-        },
-        {
-          "team": "Minnesota Frost",
-          "abbr": "MIN",
-          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135284.png",
-          "stats": {
-            "gp": "4",
-            "w": "2",
-            "otw": "0",
-            "otl": "0",
-            "l": "2",
-            "pts": "6",
-            "gf": "11",
-            "ga": "11",
-            "diff": "0",
-            "streak": "W1"
-          },
-          "rank": 3,
-          "wins": 2,
-          "otw": 0,
-          "otl": 0,
-          "losses": 2,
-          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MIN.png",
-          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MIN.png",
-          "record": "2-0-0-2"
         },
         {
           "team": "Vancouver Goldeneyes",
@@ -333,25 +333,25 @@
           "abbr": "SJ",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135286.png",
           "stats": {
-            "gp": "5",
-            "w": "0",
+            "gp": "6",
+            "w": "1",
             "otw": "0",
             "otl": "2",
             "l": "3",
-            "pts": "2",
-            "gf": "6",
-            "ga": "18",
-            "diff": "-12",
-            "streak": "L5"
+            "pts": "5",
+            "gf": "11",
+            "ga": "21",
+            "diff": "-10",
+            "streak": "W1"
           },
           "rank": 6,
-          "wins": 0,
+          "wins": 1,
           "otw": 0,
           "otl": 2,
           "losses": 3,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SJ.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SJ.png",
-          "record": "0-0-2-3"
+          "record": "1-0-2-3"
         }
       ]
     }
