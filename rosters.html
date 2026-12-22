@@ -1,582 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080e19">
-<title>PWHL | Team Rosters</title>
-
+<title>PWHL rosters</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #080e19;
-  --surface: #111b2b;
-  --surface2: #172438;
-  --surface3: #1d2b41;
-  --ink: #f2f5fa;
-  --muted: #9baabd;
-  --line: #29384d;
-  --purple: #9b72ed;
-  --purple-dark: #6941bd;
-  --purple-tint: rgba(155,114,237,.13);
-  --red: #ff647c;
-  --green: #65d6a2;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse at 50% -15%, rgba(105,65,189,.20), transparent 55%),
-    var(--bg);
-  color: var(--ink);
-  font: 400 16px/1.5 "Barlow", sans-serif;
-  min-height: 100vh;
-}
-
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 38px 22px 70px;
-}
-
-a { color: var(--purple); }
-
-.header {
-  position: relative;
-  padding: 28px 30px;
-  margin-bottom: 25px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: linear-gradient(115deg, #17243a, #111a2a 65%, #211638);
-}
-
-.header:after {
-  content: "ROSTERS";
-  position: absolute;
-  right: -5px;
-  bottom: -38px;
-  font: 800 120px/1 "Barlow Semi Condensed";
-  color: rgba(255,255,255,.035);
-  pointer-events: none;
-}
-
-.eyebrow {
-  color: var(--purple);
-  font: 700 .8rem/1 "Barlow Semi Condensed";
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  margin-bottom: 9px;
-}
-
-h1 {
-  font: 800 clamp(2.7rem,7vw,4.5rem)/.95 "Barlow Semi Condensed";
-  letter-spacing: -.025em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.meta {
-  color: var(--muted);
-  font-size: .9rem;
-  margin: 13px 0 0;
-  max-width: 75ch;
-}
-
-.meta a {
-  color: #c2a8ff;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.meta a:hover { text-decoration: underline; }
-
-.navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 25px;
-}
-
-.navigation a {
-  text-decoration: none;
-  padding: 10px 17px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--muted);
-  font: 700 1rem "Barlow Semi Condensed";
-  transition: .2s;
-}
-
-.navigation a:hover {
-  color: var(--ink);
-  border-color: var(--purple);
-}
-
-.navigation a.active {
-  background: var(--purple-dark);
-  border-color: var(--purple-dark);
-  color: white;
-}
-
-.controls {
-  display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(170px, 230px) minmax(150px, 190px);
-  gap: 12px;
-  margin-bottom: 13px;
-}
-
-.controls input,
-.controls select {
-  width: 100%;
-  min-width: 0;
-  padding: 13px 14px;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  font: 500 .98rem "Barlow", sans-serif;
-  outline: none;
-}
-
-.controls input:focus,
-.controls select:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px var(--purple-tint);
-}
-
-.controls input::placeholder { color: #78889d; }
-
-.count-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  color: var(--muted);
-  font-size: .9rem;
-  margin: 0 0 22px;
-}
-
-.count-number {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 17px;
-  align-items: start;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--purple-dark);
-  border-radius: 9px;
-  overflow: hidden;
-  transition: border-color .2s, transform .2s;
-}
-
-.card:hover {
-  border-color: #59418b;
-  transform: translateY(-2px);
-}
-
-.card-head {
-  padding: 17px 18px 14px;
-  background: linear-gradient(110deg, var(--surface2), var(--surface));
-  border-bottom: 1px solid var(--line);
-}
-
-.card h2 {
-  font: 700 1.65rem/1.05 "Barlow Semi Condensed";
-  margin: 0;
-  letter-spacing: .01em;
-}
-
-.card .sub {
-  color: var(--muted);
-  font-size: .85rem;
-  margin: 6px 0 0;
-}
-
-.active-count {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 4px 9px;
-  border-radius: 4px;
-  background: var(--purple-tint);
-  color: #c5adff;
-  font: 700 .78rem "Barlow Semi Condensed";
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
-
-.card-body { padding: 5px 17px 16px; }
-
-.card h3 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: 700 .83rem "Barlow Semi Condensed";
-  color: var(--purple);
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  margin: 16px 0 6px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--line);
-}
-
-.position-count {
-  color: var(--muted);
-  font-size: .75rem;
-  letter-spacing: 0;
-}
-
-ul { list-style: none; margin: 0; padding: 0; }
-
-li {
-  min-height: 38px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 5px 7px;
-  border-radius: 5px;
-  transition: background .15s;
-}
-
-li:hover { background: var(--surface2); }
-
-.player-num {
-  flex: 0 0 27px;
-  color: #788aa2;
-  font: 700 .95rem "Barlow Semi Condensed";
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.player-name {
-  min-width: 0;
-  flex: 1;
-  font-weight: 500;
-  font-size: .94rem;
-}
-
-.tags {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.tag {
-  font: 700 .65rem "Barlow Semi Condensed";
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  padding: 3px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.tag.draft {
-  color: #c5adff;
-  border-color: #7355b2;
-  background: var(--purple-tint);
-}
-
-.tag.status {
-  color: var(--red);
-  border-color: rgba(255,100,124,.5);
-  background: rgba(255,100,124,.08);
-}
-
-.empty {
-  grid-column: 1/-1;
-  padding: 35px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--purple);
-  border-radius: 8px;
-  color: var(--muted);
-  text-align: center;
-}
-
-.empty strong {
-  display: block;
-  color: var(--ink);
-  font: 700 1.4rem "Barlow Semi Condensed";
-  margin-bottom: 5px;
-}
-
-.legend {
-  margin-top: 32px;
-  padding: 17px 19px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-.legend .tag { margin: 0 3px; }
-
-.footer {
-  border-top: 1px solid var(--line);
-  margin-top: 32px;
-  padding-top: 18px;
-  color: var(--muted);
-  font-size: .82rem;
-}
-
-@media(max-width:700px) {
-  main { padding: 20px 13px 45px; }
-  .header { padding: 23px 19px; }
-  .header:after { font-size: 75px; bottom: -20px; }
-  .controls { grid-template-columns: 1fr 1fr; }
-  .controls input { grid-column: 1/-1; }
-  .grid { grid-template-columns: 1fr; }
-}
-
-@media(max-width:380px) {
-  .controls { grid-template-columns: 1fr; }
-  .controls input { grid-column: auto; }
-}
-
-:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 3px;
-}
+  :root {
+    --ice: #eef3f6;
+    --surface: #ffffff;
+    --ink: #14202b;
+    --muted: #5d6c7a;
+    --line: #d3dde5;
+    --blue: #1f4f9c;
+    --red: #c8102e;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ice: #0f171e;
+      --surface: #16212b;
+      --ink: #e8eef3;
+      --muted: #93a3b1;
+      --line: #2a3947;
+      --blue: #6d9be0;
+      --red: #ef4a63;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ice);
+    color: var(--ink);
+    font: 400 16px/1.5 "Barlow", system-ui, sans-serif;
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 {
+    font: 700 clamp(2.4rem, 7vw, 3.6rem)/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .meta { color: var(--muted); margin: 0 0 22px; font-size: 0.95rem; max-width: 70ch; }
+  .meta a { color: var(--blue); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .controls input, .controls select {
+    font: 500 1rem/1.2 "Barlow", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .controls input { flex: 1 1 220px; }
+  .count { color: var(--muted); font-size: 0.9rem; margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 4px;
+    padding: 14px 16px 16px;
+  }
+  .card h2 {
+    font: 600 1.35rem/1.1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    margin: 0;
+  }
+  .card .sub { color: var(--muted); font-size: 0.85rem; margin: 2px 0 10px; }
+  .card h3 {
+    font: 600 0.85rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 12px 0 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 2px 0; display: flex; align-items: baseline; gap: 8px; }
+  .num {
+    flex: 0 0 1.9em;
+    text-align: right;
+    color: var(--muted);
+    font: 600 0.95rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .tag {
+    font: 600 0.7rem/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .tag.status { color: var(--red); border-color: var(--red); }
+  .legend { color: var(--muted); font-size: 0.85rem; margin-top: 28px; max-width: 70ch; }
+  .empty { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--red); padding: 16px 20px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 </style>
 </head>
-
 <body>
 <main>
-
-<header class="header">
-  <div class="eyebrow">Professional Women's Hockey League</div>
-  <h1>Team Rosters</h1>
-  <p class="meta" id="meta">Loading rosters...</p>
-</header>
-
-<nav class="navigation" aria-label="Main navigation">
-  <a href="index.html">Standings</a>
-  <a href="leaders.html">Leaders</a>
-  <a href="rosters.html" class="active">Rosters</a>
-</nav>
-
-<div class="controls">
-  <input id="q" type="search" placeholder="Search player name or #number..." aria-label="Search players">
-
-  <select id="team" aria-label="Filter by team">
-    <option value="">All teams</option>
-  </select>
-
-  <select id="pos" aria-label="Filter by position">
-    <option value="">All positions</option>
-    <option value="F">Forwards</option>
-    <option value="D">Defenders</option>
-    <option value="G">Goaltenders</option>
-  </select>
-</div>
-
-<div class="count-row">
-  <span id="count">Loading players...</span>
-  <span>2026–27 PWHL season</span>
-</div>
-
-<div class="grid" id="out" aria-live="polite"></div>
-
-<div class="legend">
-  <span class="tag draft">Draft</span>
-  Selected in the 2026 PWHL Draft.
-  <span class="tag status">LTIR</span>
-  Long-term injured reserve.
-  <span class="tag status">Leave</span>
-  Pregnancy leave.
-  Returning and PWHL-experience flags remain available in the JSON.
-</div>
-
-<footer class="footer">
-  PWHL Rosters · Official team roster information.
-  <br>
-  <a href="leaders.json">Download roster data</a>
-</footer>
-
+  <h1>PWHL rosters</h1>
+  <p class="meta" id="meta"></p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search by name or #number" aria-label="Search players">
+    <select id="team" aria-label="Team"><option value="">All teams</option></select>
+    <select id="pos" aria-label="Position">
+      <option value="">All positions</option>
+      <option value="F">Forwards</option>
+      <option value="D">Defenders</option>
+      <option value="G">Goaltenders</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="out"></div>
+  <p class="legend">
+    <span class="tag">Draft</span> was selected in the 2026 PWHL Draft.
+    <span class="tag status">LTIR</span> is on long-term injured reserve and
+    <span class="tag status">Leave</span> is on pregnancy leave; neither is counted as an active player.
+    Returning and PWHL-experience flags are in the JSON.
+  </p>
 </main>
 
 <script>
-const DATA = __DATA__;
+  const DATA = {"league": "PWHL", "season": "2026-27", "as_of": "2026-12-20", "note": "Compiled Dec 20, 2026 from each team's official 2026-27 roster sheet (numbers, injured reserve and leave status) plus the Dec 4 roster announcements (draft-pick and returning flags). Later trades, signings and injuries are not reflected.", "generated_at": "2026-12-21T01:01:00+00:00", "teams": [{"team": "Boston Fleet", "abbr": "BOS", "conference": "East", "source_url": "https://www.thepwhl.com/en/teams/boston-fleet/news/2026/december/04/boston-fleet-announce-2026-27-roster", "counts": {"forwards": 13, "defenders": 8, "goaltenders": 3, "active": 24, "total": 24}, "players": [{"name": "Sophie Shirley", "number": 9, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jenna Goodwin", "number": 12, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Liz Schepers", "number": 13, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Olivia Mobley", "number": 15, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Loren Gabel", "number": 18, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Abby Newhook", "number": 19, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Taylor House", "number": 22, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Laura Kluge", "number": 25, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Ella Huber", "number": 26, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Shay Maloney", "number": 27, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jill Saulnier", "number": 44, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jaden Bogden", "number": 74, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Susanna Tapani", "number": 77, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Grace Dwyer", "number": 4, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Megan Keller", "number": 5, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Haley Winn", "number": 8, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Leah Stecker", "number": 10, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Maeve Kelly", "number": 24, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Amanda Boulier", "number": 28, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Rylind MacKinnon", "number": 53, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Vivian Hinch", "number": 81, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Amanda Thiele", "number": 30, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Aerin Frankel", "number": 31, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Abby Hornung", "number": 35, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "Detroit Clutch", "abbr": "DET", "conference": "West", "source_url": "https://www.thepwhl.com/en/teams/detroit-clutch/news/2026/december/04/detroit-clutch-announce-inaugural-2026-27-roster", "counts": {"forwards": 14, "defenders": 8, "goaltenders": 3, "active": 23, "total": 25}, "players": [{"name": "Daryl Watts", "number": 9, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Olivia Wallin", "number": 14, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Taylor Girard", "number": 17, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Jesse Compher", "number": 18, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Hannah Bilka", "number": 19, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "ltir"}, {"name": "Hilary Knight", "number": 21, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Vanessa Upson", "number": 24, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Sena Catterall", "number": 25, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Gabby Jones", "number": 26, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Shiann Darkangelo", "number": 27, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "MK O’Brien", "number": 47, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Kira Juodikis", "number": 55, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Akane Shiga", "number": 71, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Britta Curl-Salemme", "number": 77, "position": "F", "returning_to_team": null, "pwhl_experience": null, "draft_pick_2026": false, "status": "leave"}, {"name": "Cayla Barnes", "number": 3, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Mia Biotti", "number": 4, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Stephanie Markowski", "number": 8, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Sydney Bard", "number": 11, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Casey Borgiel", "number": 13, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Jessica Adolfsson", "number": 15, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Mellissa Channell-Watkins", "number": 23, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Nina Jobst-Smith", "number": 28, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Michelle Pasiechnyk", "number": 1, "position": "G", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Andrea Brändli", "number": 20, "position": "G", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Alice Philbert", "number": 32, "position": "G", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}]}, {"team": "Hamilton Havoc", "abbr": "HAM", "conference": "East", "source_url": "https://www.thepwhl.com/en/teams/hamilton-havoc/news/2026/december/04/hamilton-havoc-announce-inaugural-2026-27-roster", "counts": {"forwards": 13, "defenders": 8, "goaltenders": 3, "active": 24, "total": 24}, "players": [{"name": "Peyton Hemp", "number": 5, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Elyssa Biederman", "number": 8, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Kayla Vespa", "number": 10, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Alina Müller", "number": 11, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Alexa Vasko", "number": 14, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Brianne Jenner", "number": 19, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Jade Iginla", "number": 21, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Sara Stewart", "number": 22, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Emily Clark", "number": 26, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Abby Hustler", "number": 74, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Megan Woodworth", "number": 91, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Mya Vaslet", "number": 92, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Anna Shokhina", "number": 97, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Zoe Boyd", "number": 3, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Payten Evans", "number": 4, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Nelli Laitinen", "number": 9, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Riley Brengman", "number": 13, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Allyson Simpson", "number": 20, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Meredith Jensen", "number": 23, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Nicole Gosling", "number": 61, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Anna Kjellbin", "number": 71, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Elise Hugens", "number": 30, "position": "G", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Emma-Sofie Nordström", "number": 33, "position": "G", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Kayle Osborne", "number": 82, "position": "G", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}]}, {"team": "Minnesota Frost", "abbr": "MIN", "conference": "West", "source_url": "https://www.thepwhl.com/en/news/2026/december/04/minnesota-frost-announce-2026-27-roster", "counts": {"forwards": 15, "defenders": 7, "goaltenders": 3, "active": 24, "total": 25}, "players": [{"name": "Maddy Christian", "number": 6, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Claire Butorac", "number": 7, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sam Cogan", "number": 8, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Clara Yuhn", "number": 9, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lara Beecher", "number": 10, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Kelly Pannek", "number": 12, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Grace Zumwinkle", "number": 13, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Dominique Petrie", "number": 14, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Élizabeth Giguère", "number": 18, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lilli Welcke", "number": 23, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kendall Coyne Schofield", "number": 26, "position": "F", "returning_to_team": null, "pwhl_experience": null, "draft_pick_2026": false, "status": "leave"}, {"name": "Taylor Fox", "number": 27, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Viivi Vainikka", "number": 42, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Klára Hymlárová", "number": 71, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Peyton Anderson", "number": 91, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lee Stecklein", "number": 2, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sara Swiderski", "number": 4, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Sidney Morin", "number": 5, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Maddie Posick", "number": 16, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Brooke Becker", "number": 17, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Tova Henderson", "number": 19, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Natalie Buchbinder", "number": 22, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Daria Gredzen", "number": 29, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Hope Walinski", "number": 30, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Maddie Rooney", "number": 35, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "Montréal Victoire", "abbr": "MTL", "conference": "East", "source_url": "https://www.thepwhl.com/en/teams/montreal-victoire/news/2026/december/04/montreal-victoire-announce-2026-27-roster", "counts": {"forwards": 15, "defenders": 9, "goaltenders": 3, "active": 23, "total": 27}, "players": [{"name": "Laura Stacey", "number": 7, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Abby Roque", "number": 11, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Alexandra Labelle", "number": 13, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jessymaude Drapeau", "number": 14, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Avi Adam", "number": 15, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Petra Nieminen", "number": 16, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Jessie Eldridge", "number": 18, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kaitlin Willoughby", "number": 19, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Lina Ljungblom", "number": 25, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emma Maltais", "number": 27, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Catherine Dubois", "number": 28, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Marie-Philip Poulin", "number": 29, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Michelle Karvinen", "number": 33, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jade Downie-Landry", "number": 77, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Skylar Irving", "number": 88, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Zoe Uens", "number": 2, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Samantha Isbell", "number": 5, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kati Tabin", "number": 9, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Tamara Giaquinto", "number": 12, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Erica Rieder", "number": 17, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "ltir"}, {"name": "Jessica DiGirolamo", "number": 22, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Maggie Flaherty", "number": 91, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Nadia Mattivi", "number": 93, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Maria Batalova", "number": 96, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Megan Warrener", "number": 1, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Hailey MacLeod", "number": 31, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Ann-Renée Desbiens", "number": 35, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "New York Sirens", "abbr": "NY", "conference": "East", "source_url": "https://www.thepwhl.com/en/teams/new-york-sirens/news/2026/december/04/new-york-sirens-announce-2026-27-roster", "counts": {"forwards": 14, "defenders": 8, "goaltenders": 3, "active": 23, "total": 25}, "players": [{"name": "Elle Hartje", "number": 4, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sarah Fillier", "number": 10, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Naomi Boucher", "number": 17, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Elisa Holopainen", "number": 18, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Paetyn Levis", "number": 19, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Anna Bargman", "number": 22, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Katelyn Roberts", "number": 23, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Carina DiAntonio", "number": 25, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Casey O'Brien", "number": 26, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Clair DeGeorge", "number": 41, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Denisa Křížová", "number": 44, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sarah Bujold", "number": 62, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Makenna Webster", "number": 86, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kristýna Kaltounková", "number": 98, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Dayle Ross", "number": 2, "position": "D", "returning_to_team": null, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Grace Wolfe", "number": 6, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Emma Peschel", "number": 7, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Maja Nylén Persson", "number": 8, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Nicole Vallario", "number": 11, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jaime Bourbonnais", "number": 14, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lauren Bernard", "number": 16, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Micah Zandee-Hart", "number": 28, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Elaine Chuli", "number": 20, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Callie Shanahan", "number": 37, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kaley Doyle", "number": 39, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "Ottawa Charge", "abbr": "OTT", "conference": "East", "source_url": "https://www.thepwhl.com/en/teams/ottawa-charge/news/2026/december/04/ottawa-charge-announce-2026-27-roster", "counts": {"forwards": 13, "defenders": 8, "goaltenders": 3, "active": 23, "total": 24}, "players": [{"name": "Jenna Buglioni", "number": 10, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Annalise Wong", "number": 13, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kateřina Mrázová", "number": 16, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Gabbie Hughes", "number": 17, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jordan Ray", "number": 19, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Madison Mashuga", "number": 22, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sarah Wozniewicz", "number": 23, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Mathea Fischer", "number": 26, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Brooke McQuigge", "number": 27, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Rebecca Leslie", "number": 37, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Fanuza Kadirova", "number": 71, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Dara Greig", "number": 77, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Michela Cava", "number": 86, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jocelyne Larocque", "number": 3, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Tory Mariano", "number": 4, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Kathryn Reilly", "number": 8, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Brooke Hobson", "number": 11, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Vivian Jungels", "number": 20, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Vita Poniatovskaia", "number": 21, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emma Greco", "number": 25, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Ronja Savolainen", "number": 88, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sanni Ahola", "number": 1, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Gwyneth Philips", "number": 33, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kendra Woodland", "number": 70, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "San Jose Sea Lions", "abbr": "SJ", "conference": "West", "source_url": "https://www.thepwhl.com/en/news/2026/december/04/san-jose-sea-lions-announce-inaugural-2026-27-roster", "counts": {"forwards": 15, "defenders": 8, "goaltenders": 4, "active": 25, "total": 27}, "players": [{"name": "Emmy Fecteau", "number": 3, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active", "note": "10-day contract"}, {"name": "Anneke Rankila", "number": 7, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active", "note": "10-day contract"}, {"name": "Rhea Hicks", "number": 9, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Lily Shannon", "number": 12, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Justine Reyes", "number": 14, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Brooke Bryant", "number": 17, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Kristin Della Rovere", "number": 19, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Sloane Matthews", "number": 20, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Maggie Connors", "number": 22, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Anne Cherkowski", "number": 24, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Maddi Wheeler", "number": 28, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Kristin O’Neill", "number": 43, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Mckenna Van Gelder", "number": 76, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Reichen Kirchmair", "number": 91, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Natálie Mlýnková", "number": 96, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Mariah Keopple", "number": 2, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "ltir"}, {"name": "Rory Guilday", "number": 5, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Ava Rinker", "number": 8, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Laila Edwards", "number": 10, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Katina Duscio", "number": 11, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Daniela Pejšová", "number": 55, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Stephanie Bourque", "number": 77, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": false, "status": "active"}, {"name": "Hadley Hartmetz", "number": 78, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Corinne Schroeder", "number": 30, "position": "G", "returning_to_team": null, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Sandra Abstreiter", "number": 35, "position": "G", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Abbey Levy", "number": 39, "position": "G", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Tia Chan", "number": 88, "position": "G", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}]}, {"team": "Seattle Torrent", "abbr": "SEA", "conference": "West", "source_url": "https://www.thepwhl.com/en/teams/seattle-torrent/news/2026/december/04/seattle-torrent-announce-2026-27-roster", "counts": {"forwards": 13, "defenders": 8, "goaltenders": 3, "active": 24, "total": 24}, "players": [{"name": "Lily Delianedis", "number": 7, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Gabrielle David", "number": 8, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emerson Jarvis", "number": 12, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Mikyla Grant-Mentis", "number": 13, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Abbey Murphy", "number": 18, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Alex Carpenter", "number": 25, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Grace Elliott", "number": 26, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Theresa Schafzahl", "number": 37, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emma Nuutinen", "number": 61, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Marah Wagner", "number": 66, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lexie Adzija", "number": 78, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Julia Gosling", "number": 88, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Danielle Serdachny", "number": 92, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Aneta Tejralová", "number": 2, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Anna Wilgren", "number": 5, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kendra Zuchotzki", "number": 10, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emily Brown", "number": 11, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lyndie Lobdell", "number": 24, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Noemi Neubauerová", "number": 28, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sydney Morrow", "number": 32, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Gracie Gilkyson", "number": 77, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Gabriella Durante", "number": 1, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Carly ‘CJ’ Jackson", "number": 70, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Hannah Murphy", "number": 83, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "Toronto Sceptres", "abbr": "TOR", "conference": "East", "source_url": "https://www.thepwhl.com/en/teams/toronto-sceptres/news/2026/december/04/toronto-sceptres-announce-2026-27-roster", "counts": {"forwards": 13, "defenders": 8, "goaltenders": 3, "active": 24, "total": 24}, "players": [{"name": "Jane Kuehl", "number": 7, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Jamie Nelson", "number": 9, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Kiara Zanon", "number": 11, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lauren Messier", "number": 16, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sara Hjalmarsson", "number": 19, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emma Gentry", "number": 20, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Natalie Spooner", "number": 24, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Clara Van Wieren", "number": 25, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kirsten Simms", "number": 27, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Claire Dalton", "number": 42, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jamie Lee Rattray", "number": 47, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emma Woods", "number": 67, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Michelle Löwenhielm", "number": 90, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jessica Kondas", "number": 2, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Kali Flanagan", "number": 6, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Hanna Baskin", "number": 10, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Allie Munroe", "number": 12, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Lotti Odnoga", "number": 13, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Renata Fast", "number": 14, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Ella Shelton", "number": 17, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Brooke Disher", "number": 28, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Raygan Kirk", "number": 1, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Grace Campbell", "number": 31, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jessie McPherson", "number": 91, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "Vancouver Goldeneyes", "abbr": "VAN", "conference": "West", "source_url": "https://www.thepwhl.com/en/teams/vancouver-goldeneyes/news/2026/december/04/vancouver-goldeneyes-announce-2026-27-roster", "counts": {"forwards": 13, "defenders": 8, "goaltenders": 4, "active": 24, "total": 25}, "players": [{"name": "Madison Samoskevich", "number": 7, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Izzy Daniel", "number": 8, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Laura Fuoco", "number": 9, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jenn Gardiner", "number": 12, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Tereza Vanišová", "number": 13, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Gabby Rosenthal", "number": 15, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Mannon McMahon", "number": 19, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Sarah Nurse", "number": 20, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Abby Boreen", "number": 22, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Thea Johansson", "number": 23, "position": "F", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Hannah Miller", "number": 34, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Katie Chan", "number": 49, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Anna Segedi", "number": 51, "position": "F", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "KK Harvey", "number": 4, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Ashley Messier", "number": 14, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Sophie Jaques", "number": 16, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Olivia Knowles", "number": 18, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Ashton Bell", "number": 21, "position": "D", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Jules Constantinople", "number": 41, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Alexie Guay", "number": 42, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Dominika Lásková", "number": 96, "position": "D", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Marlène Boissonnault", "number": 1, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}, {"name": "Emerance Maschmeyer", "number": 30, "position": "G", "returning_to_team": null, "pwhl_experience": null, "draft_pick_2026": false, "status": "ltir"}, {"name": "Katie DeSa", "number": 37, "position": "G", "returning_to_team": false, "pwhl_experience": null, "draft_pick_2026": true, "status": "active"}, {"name": "Kristen Campbell", "number": 50, "position": "G", "returning_to_team": true, "pwhl_experience": null, "draft_pick_2026": false, "status": "active"}]}, {"team": "Vegas Vanguards", "abbr": "LV", "conference": "West", "source_url": "https://www.thepwhl.com/en/teams/vegas-vanguards/news/2026/december/04/vegas-vanguards-announce-inaugural-2026-27-roster", "counts": {"forwards": 14, "defenders": 7, "goaltenders": 3, "active": 24, "total": 24}, "players": [{"name": "Katy Knoll", "number": 6, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Natalie Snodgrass", "number": 9, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Josefin Bouveng", "number": 11, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Kyla Josifovic", "number": 13, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active", "note": "listed as (DET) on the team page"}, {"name": "Darcie Lappan", "number": 15, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Hayley Scamurra", "number": 16, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Issy Wunder", "number": 18, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Maureen Murphy", "number": 21, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Tessa Janecke", "number": 22, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Jada Habisch", "number": 52, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Lacey Eden", "number": 67, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Sydney Langseth", "number": 71, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Maya Labad", "number": 77, "position": "F", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Sydney Healey", "number": 93, "position": "F", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Kendall Cooper", "number": 4, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Madison Bizal", "number": 7, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Mae Batherson", "number": 12, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Kendall Butze", "number": 17, "position": "D", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}, {"name": "Erin Ambrose", "number": 23, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Megan Carter", "number": 27, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Olivia Zafuto", "number": 73, "position": "D", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Nicole Hensley", "number": 29, "position": "G", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Lauren Bench", "number": 35, "position": "G", "returning_to_team": null, "pwhl_experience": true, "draft_pick_2026": false, "status": "active"}, {"name": "Saskia Maurer", "number": 92, "position": "G", "returning_to_team": null, "pwhl_experience": false, "draft_pick_2026": true, "status": "active"}]}]};
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;"
-}[c]));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const GROUPS = [["F", "Forwards"], ["D", "Defenders"], ["G", "Goaltenders"]];
+  const STATUS = { ltir: "LTIR", leave: "Leave" };
 
-const fold = (s) => String(s ?? "")
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "")
-  .toLowerCase();
+  const q = document.getElementById("q");
+  const teamSel = document.getElementById("team");
+  const posSel = document.getElementById("pos");
 
-const GROUPS = [
-  ["F", "Forwards"],
-  ["D", "Defenders"],
-  ["G", "Goaltenders"]
-];
+  document.getElementById("meta").innerHTML =
+    "Compiled " +
+    esc(new Date(DATA.as_of + "T12:00:00").toLocaleDateString([], { dateStyle: "long" })) +
+    " from each team’s official 2026-27 roster sheet. This is a snapshot, so later trades, signings and injuries aren’t reflected. " +
+    '<a href="index.html">Standings</a> · <a href="leaders.html">Leaders</a> · <a href="rosters.json">Download JSON</a>';
 
-const STATUS = {
-  ltir: "LTIR",
-  leave: "Leave"
-};
+  DATA.teams.forEach((t) => {
+    const o = document.createElement("option");
+    o.value = t.abbr;
+    o.textContent = t.team;
+    teamSel.appendChild(o);
+  });
 
-const q = document.getElementById("q");
-const teamSel = document.getElementById("team");
-const posSel = document.getElementById("pos");
-
-document.getElementById("meta").innerHTML =
-  "Compiled " +
-  esc(new Date(DATA.as_of + "T12:00:00").toLocaleDateString([], {
-    dateStyle: "long"
-  })) +
-  " from each team's official 2026–27 roster sheet. " +
-  "Roster snapshots may not reflect later trades or signings. " +
-  '<a href="index.html">Standings</a> · ' +
-  '<a href="leaders.html">Leaders</a> · ' +
-  '<a href="rosters.json">Download JSON</a>';
-
-DATA.teams.forEach(t => {
-  const option = document.createElement("option");
-  option.value = t.abbr;
-  option.textContent = t.team;
-  teamSel.appendChild(option);
-});
-
-function render() {
-  const term = fold(q.value.trim());
-  const out = document.getElementById("out");
-
-  let shown = 0;
-  let teams = 0;
-
-  const html = DATA.teams
-    .filter(t => !teamSel.value || t.abbr === teamSel.value)
-    .map(t => {
-
-      const sections = GROUPS
-        .filter(([position]) => !posSel.value || posSel.value === position)
-        .map(([position, label]) => {
-
-          const rows = t.players.filter(pl =>
-            pl.position === position &&
-            (
-              !term ||
-              fold(pl.name).includes(term) ||
-              (
-                pl.number !== null &&
-                ("#" + pl.number).includes(term)
-              )
-            )
-          );
-
-          if (!rows.length) return "";
-
-          shown += rows.length;
-
-          const items = rows.map(pl => {
-
-            let tags = "";
-
-            if (pl.draft_pick_2026) {
-              tags += '<span class="tag draft">Draft</span>';
-            }
-
-            if (STATUS[pl.status]) {
-              tags += '<span class="tag status">' +
-                STATUS[pl.status] +
-                '</span>';
-            }
-
-            const number = pl.number === null ||
-              pl.number === undefined
-              ? ""
-              : '<span class="player-num">' +
-                esc(pl.number) +
-                '</span>';
-
-            return `
-              <li>
-                ${number}
-                <span class="player-name">${esc(pl.name)}</span>
-                <span class="tags">${tags}</span>
-              </li>
-            `;
-          }).join("");
-
-          return `
-            <section>
-              <h3>
-                <span>${label}</span>
-                <span class="position-count">${rows.length} players</span>
-              </h3>
-              <ul>${items}</ul>
-            </section>
-          `;
+  function render() {
+    const term = fold(q.value.trim());
+    const out = document.getElementById("out");
+    let shown = 0, teams = 0;
+    const html = DATA.teams.filter((t) => !teamSel.value || t.abbr === teamSel.value).map((t) => {
+      const sections = GROUPS.filter(([p]) => !posSel.value || posSel.value === p).map(([p, label]) => {
+        const rows = t.players.filter((pl) => pl.position === p &&
+          (!term || fold(pl.name).includes(term) || (pl.number !== null && ("#" + pl.number) === term)));
+        if (!rows.length) return "";
+        shown += rows.length;
+        const items = rows.map((pl) => {
+          let tags = "";
+          if (pl.draft_pick_2026) tags += '<span class="tag">Draft</span>';
+          if (STATUS[pl.status]) tags += '<span class="tag status">' + STATUS[pl.status] + "</span>";
+          const num = pl.number === null ? "" : '<span class="num">' + pl.number + "</span>";
+          return "<li>" + num + "<span>" + esc(pl.name) + "</span>" + tags + "</li>";
         }).join("");
-
+        return "<h3>" + label + "</h3><ul>" + items + "</ul>";
+      }).join("");
       if (!sections) return "";
-
       teams++;
-
-      return `
-        <article class="card">
-          <header class="card-head">
-            <h2>${esc(t.team)}</h2>
-            <p class="sub">${esc(t.conference)} Conference</p>
-            <span class="active-count">
-              ${esc(t.counts.active)} Active Players
-            </span>
-          </header>
-          <div class="card-body">
-            ${sections}
-          </div>
-        </article>
-      `;
+      return '<section class="card"><h2>' + esc(t.team) + '</h2><p class="sub">' + esc(t.conference) +
+        " Conference · " + t.counts.active + " active</p>" + sections + "</section>";
     }).join("");
+    out.innerHTML = html || '<div class="empty">No players match that search.</div>';
+    document.getElementById("count").textContent = shown + (shown === 1 ? " player" : " players") +
+      " across " + teams + (teams === 1 ? " team" : " teams");
+  }
 
-  out.innerHTML = html || `
-    <div class="empty">
-      <strong>No players found</strong>
-      Try changing your search or filters.
-    </div>
-  `;
-
-  document.getElementById("count").innerHTML =
-    '<span class="count-number">' + shown + '</span> ' +
-    (shown === 1 ? "player" : "players") +
-    " across " +
-    '<span class="count-number">' + teams + '</span> ' +
-    (teams === 1 ? "team" : "teams");
-}
-
-[q, teamSel, posSel].forEach(el =>
-  el.addEventListener("input", render)
-);
-
-render();
+  [q, teamSel, posSel].forEach((el) => el.addEventListener("input", render));
+  render();
 </script>
-
 </body>
 </html>
