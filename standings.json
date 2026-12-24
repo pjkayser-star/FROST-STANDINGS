@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-24T00:24:31+00:00",
+  "generated_at": "2026-12-24T06:37:37+00:00",
   "columns": [
     {
       "key": "gp",
@@ -53,25 +53,25 @@
           "abbr": "BOS",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135279.png",
           "stats": {
-            "gp": "5",
+            "gp": "6",
             "w": "3",
             "otw": "1",
             "otl": "0",
-            "l": "1",
+            "l": "2",
             "pts": "11",
             "gf": "12",
-            "ga": "9",
-            "diff": "+3",
-            "streak": "W4"
+            "ga": "14",
+            "diff": "-2",
+            "streak": "L1"
           },
           "rank": 1,
           "wins": 3,
           "otw": 1,
           "otl": 0,
-          "losses": 1,
+          "losses": 2,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\BOS.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\BOS.png",
-          "record": "3-1-0-1"
+          "record": "3-1-0-2"
         },
         {
           "team": "Toronto Sceptres",
@@ -99,6 +99,31 @@
           "record": "2-1-1-1"
         },
         {
+          "team": "Ottawa Charge",
+          "abbr": "OTT",
+          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135280.png",
+          "stats": {
+            "gp": "6",
+            "w": "0",
+            "otw": "3",
+            "otl": "1",
+            "l": "2",
+            "pts": "7",
+            "gf": "14",
+            "ga": "16",
+            "diff": "-2",
+            "streak": "W1"
+          },
+          "rank": 3,
+          "wins": 0,
+          "otw": 3,
+          "otl": 1,
+          "losses": 2,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\OTT.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\OTT.png",
+          "record": "0-3-1-2"
+        },
+        {
           "team": "Montréal Victoire",
           "abbr": "MTL",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135282.png",
@@ -114,7 +139,7 @@
             "diff": "+2",
             "streak": "L2"
           },
-          "rank": 3,
+          "rank": 4,
           "wins": 2,
           "otw": 0,
           "otl": 0,
@@ -139,7 +164,7 @@
             "diff": "+1",
             "streak": "L1"
           },
-          "rank": 4,
+          "rank": 5,
           "wins": 2,
           "otw": 0,
           "otl": 0,
@@ -147,31 +172,6 @@
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\NY.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\NY.png",
           "record": "2-0-0-2"
-        },
-        {
-          "team": "Ottawa Charge",
-          "abbr": "OTT",
-          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135280.png",
-          "stats": {
-            "gp": "5",
-            "w": "0",
-            "otw": "2",
-            "otl": "1",
-            "l": "2",
-            "pts": "5",
-            "gf": "10",
-            "ga": "13",
-            "diff": "-3",
-            "streak": "L1"
-          },
-          "rank": 5,
-          "wins": 0,
-          "otw": 2,
-          "otl": 1,
-          "losses": 2,
-          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\OTT.png",
-          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\OTT.png",
-          "record": "0-2-1-2"
         },
         {
           "team": "Hamilton Havoc",
@@ -208,25 +208,25 @@
           "abbr": "SEA",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135288.png",
           "stats": {
-            "gp": "4",
-            "w": "3",
+            "gp": "5",
+            "w": "4",
             "otw": "0",
             "otl": "0",
             "l": "1",
-            "pts": "9",
-            "gf": "16",
+            "pts": "12",
+            "gf": "21",
             "ga": "6",
-            "diff": "+10",
-            "streak": "W3"
+            "diff": "+15",
+            "streak": "W4"
           },
           "rank": 1,
-          "wins": 3,
+          "wins": 4,
           "otw": 0,
           "otl": 0,
           "losses": 1,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SEA.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SEA.png",
-          "record": "3-0-0-1"
+          "record": "4-0-0-1"
         },
         {
           "team": "Minnesota Frost",
@@ -258,25 +258,25 @@
           "abbr": "DET",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135287.png",
           "stats": {
-            "gp": "3",
+            "gp": "4",
             "w": "2",
             "otw": "0",
-            "otl": "1",
+            "otl": "2",
             "l": "0",
-            "pts": "7",
-            "gf": "9",
-            "ga": "8",
-            "diff": "+1",
-            "streak": "W2"
+            "pts": "8",
+            "gf": "12",
+            "ga": "12",
+            "diff": "0",
+            "streak": "L1"
           },
           "rank": 3,
           "wins": 2,
           "otw": 0,
-          "otl": 1,
+          "otl": 2,
           "losses": 0,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\DET.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\DET.png",
-          "record": "2-0-1-0"
+          "record": "2-0-2-0"
         },
         {
           "team": "Vancouver Goldeneyes",
