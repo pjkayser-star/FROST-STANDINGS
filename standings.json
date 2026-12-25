@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-24T18:23:50+00:00",
+  "generated_at": "2026-12-25T00:25:13+00:00",
   "columns": [
     {
       "key": "gp",
