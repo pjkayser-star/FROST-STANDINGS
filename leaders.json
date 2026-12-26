@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "season_id": 11,
-  "generated_at": "2026-12-26T13:15:47+00:00",
+  "generated_at": "2026-12-26T19:09:03+00:00",
   "highlight_team": {
     "code": "MIN",
     "name": "Minnesota Frost"
@@ -3757,7 +3757,7 @@
               "team_code": "MTL",
               "number": 35,
               "position": "G",
-              "games_played": 4,
+              "games_played": 5,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/28.jpg",
               "value": "0.931"
@@ -3836,15 +3836,15 @@
             },
             {
               "rank": 5,
-              "player_id": "28",
-              "name": "Ann-Renée Desbiens",
-              "team": "Montréal Victoire",
-              "team_code": "MTL",
-              "number": 35,
+              "player_id": "408",
+              "name": "Andrea Brändli",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 20,
               "position": "G",
               "games_played": 4,
               "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/28.jpg",
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/408.jpg",
               "value": "2"
             }
           ]
@@ -3862,7 +3862,7 @@
               "team_code": "MTL",
               "number": 35,
               "position": "G",
-              "games_played": 4,
+              "games_played": 5,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/28.jpg",
               "value": "2"
