@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-28T00:23:01+00:00",
+  "generated_at": "2026-12-28T06:46:44+00:00",
   "columns": [
     {
       "key": "gp",
@@ -208,50 +208,50 @@
           "abbr": "SEA",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135288.png",
           "stats": {
-            "gp": "5",
+            "gp": "6",
             "w": "4",
             "otw": "0",
             "otl": "0",
-            "l": "1",
+            "l": "2",
             "pts": "12",
-            "gf": "21",
-            "ga": "6",
-            "diff": "+15",
-            "streak": "W4"
+            "gf": "23",
+            "ga": "10",
+            "diff": "+13",
+            "streak": "L1"
           },
           "rank": 1,
           "wins": 4,
           "otw": 0,
           "otl": 0,
-          "losses": 1,
+          "losses": 2,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SEA.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SEA.png",
-          "record": "4-0-0-1"
+          "record": "4-0-0-2"
         },
         {
           "team": "Minnesota Frost",
           "abbr": "MIN",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135284.png",
           "stats": {
-            "gp": "5",
-            "w": "3",
+            "gp": "6",
+            "w": "4",
             "otw": "0",
             "otl": "0",
             "l": "2",
-            "pts": "9",
-            "gf": "12",
-            "ga": "11",
-            "diff": "+1",
-            "streak": "W2"
+            "pts": "12",
+            "gf": "16",
+            "ga": "13",
+            "diff": "+3",
+            "streak": "W3"
           },
           "rank": 2,
-          "wins": 3,
+          "wins": 4,
           "otw": 0,
           "otl": 0,
           "losses": 2,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MIN.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MIN.png",
-          "record": "3-0-0-2"
+          "record": "4-0-0-2"
         },
         {
           "team": "Detroit Clutch",
