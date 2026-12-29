@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "season_id": 11,
-  "generated_at": "2026-12-29T02:17:08+00:00",
+  "generated_at": "2026-12-29T07:44:21+00:00",
   "highlight_team": {
     "code": "MIN",
     "name": "Minnesota Frost"
@@ -38,6 +38,19 @@
             },
             {
               "rank": 2,
+              "player_id": "13",
+              "name": "Hilary Knight",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 21,
+              "position": "RW",
+              "games_played": 5,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/13.jpg",
+              "value": "5"
+            },
+            {
+              "rank": 3,
               "player_id": "210",
               "name": "Julia Gosling",
               "team": "Seattle Torrent",
@@ -50,7 +63,7 @@
               "value": "5"
             },
             {
-              "rank": 3,
+              "rank": 4,
               "player_id": "100",
               "name": "Natalie Spooner",
               "team": "Toronto Sceptres",
@@ -63,7 +76,7 @@
               "value": "5"
             },
             {
-              "rank": 4,
+              "rank": 5,
               "player_id": "25",
               "name": "Grace Zumwinkle",
               "team": "Minnesota Frost",
@@ -74,19 +87,6 @@
               "highlight": true,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/25.jpg",
               "value": "5"
-            },
-            {
-              "rank": 5,
-              "player_id": "34",
-              "name": "Alex Carpenter",
-              "team": "Seattle Torrent",
-              "team_code": "SEA",
-              "number": 25,
-              "position": "C",
-              "games_played": 6,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/34.jpg",
-              "value": "4"
             }
           ]
         },
@@ -149,15 +149,15 @@
             },
             {
               "rank": 5,
-              "player_id": "320",
-              "name": "Nadia Mattivi",
-              "team": "Montréal Victoire",
-              "team_code": "MTL",
-              "number": 93,
-              "position": "LD",
+              "player_id": "305",
+              "name": "Nina Jobst-Smith",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 28,
+              "position": "RD",
               "games_played": 5,
               "highlight": false,
-              "photo": "https://lscluster.hockeytech.com/img/nophoto.png",
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/305.jpg",
               "value": "5"
             }
           ]
@@ -221,15 +221,15 @@
             },
             {
               "rank": 5,
-              "player_id": "210",
-              "name": "Julia Gosling",
-              "team": "Seattle Torrent",
-              "team_code": "SEA",
-              "number": 88,
-              "position": "LW",
-              "games_played": 6,
+              "player_id": "13",
+              "name": "Hilary Knight",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 21,
+              "position": "RW",
+              "games_played": 5,
               "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/210.jpg",
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/13.jpg",
               "value": "8"
             }
           ]
@@ -941,15 +941,15 @@
             },
             {
               "rank": 5,
-              "player_id": "210",
-              "name": "Julia Gosling",
-              "team": "Seattle Torrent",
-              "team_code": "SEA",
-              "number": 88,
-              "position": "LW",
-              "games_played": 6,
+              "player_id": "13",
+              "name": "Hilary Knight",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 21,
+              "position": "RW",
+              "games_played": 5,
               "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/210.jpg",
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/13.jpg",
               "value": "–"
             }
           ]
@@ -980,7 +980,7 @@
               "team_code": "TOR",
               "number": 42,
               "position": "RW",
-              "games_played": 6,
+              "games_played": 7,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/26.jpg",
               "value": "1"
@@ -1052,7 +1052,7 @@
               "team_code": "TOR",
               "number": 42,
               "position": "RW",
-              "games_played": 6,
+              "games_played": 7,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/26.jpg",
               "value": "1"
@@ -1322,6 +1322,30 @@
             },
             {
               "rank": 5,
+              "player_id": "13",
+              "name": "Hilary Knight",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 21,
+              "position": "RW",
+              "games_played": 5,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/13.jpg",
+              "stats": {
+                "games_played": "5",
+                "goals": "5",
+                "assists": "3",
+                "points": "8",
+                "plus_minus": "5",
+                "penalty_minutes": "0",
+                "power_play_goals": "1",
+                "game_winning_goals": "1",
+                "shots": "21",
+                "shooting_percentage": "23.8"
+              }
+            },
+            {
+              "rank": 6,
               "player_id": "210",
               "name": "Julia Gosling",
               "team": "Seattle Torrent",
@@ -1345,7 +1369,7 @@
               }
             },
             {
-              "rank": 6,
+              "rank": 7,
               "player_id": "100",
               "name": "Natalie Spooner",
               "team": "Toronto Sceptres",
@@ -1358,9 +1382,9 @@
               "stats": {
                 "games_played": "7",
                 "goals": "5",
-                "assists": "2",
-                "points": "7",
-                "plus_minus": "3",
+                "assists": "3",
+                "points": "8",
+                "plus_minus": "4",
                 "penalty_minutes": "0",
                 "power_play_goals": "1",
                 "game_winning_goals": "1",
@@ -1369,31 +1393,31 @@
               }
             },
             {
-              "rank": 7,
-              "player_id": "13",
-              "name": "Hilary Knight",
-              "team": "Detroit Clutch",
-              "team_code": "DET",
-              "number": 21,
-              "position": "RW",
-              "games_played": 5,
+              "rank": 8,
+              "player_id": "68",
+              "name": "Kali Flanagan",
+              "team": "Toronto Sceptres",
+              "team_code": "TOR",
+              "number": 6,
+              "position": "RD",
+              "games_played": 7,
               "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/13.jpg",
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/68.jpg",
               "stats": {
-                "games_played": "5",
-                "goals": "4",
-                "assists": "3",
+                "games_played": "7",
+                "goals": "3",
+                "assists": "4",
                 "points": "7",
-                "plus_minus": "5",
+                "plus_minus": "6",
                 "penalty_minutes": "0",
                 "power_play_goals": "1",
-                "game_winning_goals": "0",
+                "game_winning_goals": "1",
                 "shots": "20",
-                "shooting_percentage": "20.0"
+                "shooting_percentage": "15.0"
               }
             },
             {
-              "rank": 8,
+              "rank": 9,
               "player_id": "259",
               "name": "Abby Newhook",
               "team": "Boston Fleet",
@@ -1417,7 +1441,55 @@
               }
             },
             {
-              "rank": 9,
+              "rank": 10,
+              "player_id": "63",
+              "name": "Daryl Watts",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 9,
+              "position": "LW",
+              "games_played": 5,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/63.jpg",
+              "stats": {
+                "games_played": "5",
+                "goals": "2",
+                "assists": "5",
+                "points": "7",
+                "plus_minus": "6",
+                "penalty_minutes": "4",
+                "power_play_goals": "0",
+                "game_winning_goals": "0",
+                "shots": "14",
+                "shooting_percentage": "14.3"
+              }
+            },
+            {
+              "rank": 11,
+              "player_id": "313",
+              "name": "Sara Hjalmarsson",
+              "team": "Toronto Sceptres",
+              "team_code": "TOR",
+              "number": 19,
+              "position": "C",
+              "games_played": 7,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/313.jpg",
+              "stats": {
+                "games_played": "7",
+                "goals": "2",
+                "assists": "5",
+                "points": "7",
+                "plus_minus": "3",
+                "penalty_minutes": "0",
+                "power_play_goals": "0",
+                "game_winning_goals": "0",
+                "shots": "12",
+                "shooting_percentage": "16.7"
+              }
+            },
+            {
+              "rank": 12,
               "player_id": "23",
               "name": "Kelly Pannek",
               "team": "Minnesota Frost",
@@ -1441,7 +1513,7 @@
               }
             },
             {
-              "rank": 10,
+              "rank": 13,
               "player_id": "335",
               "name": "Sara Swiderski",
               "team": "Minnesota Frost",
@@ -1465,55 +1537,7 @@
               }
             },
             {
-              "rank": 11,
-              "player_id": "68",
-              "name": "Kali Flanagan",
-              "team": "Toronto Sceptres",
-              "team_code": "TOR",
-              "number": 6,
-              "position": "RD",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/68.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "3",
-                "assists": "3",
-                "points": "6",
-                "plus_minus": "5",
-                "penalty_minutes": "0",
-                "power_play_goals": "1",
-                "game_winning_goals": "1",
-                "shots": "20",
-                "shooting_percentage": "15.0"
-              }
-            },
-            {
-              "rank": 12,
-              "player_id": "63",
-              "name": "Daryl Watts",
-              "team": "Detroit Clutch",
-              "team_code": "DET",
-              "number": 9,
-              "position": "LW",
-              "games_played": 5,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/63.jpg",
-              "stats": {
-                "games_played": "5",
-                "goals": "2",
-                "assists": "4",
-                "points": "6",
-                "plus_minus": "6",
-                "penalty_minutes": "4",
-                "power_play_goals": "0",
-                "game_winning_goals": "0",
-                "shots": "14",
-                "shooting_percentage": "14.3"
-              }
-            },
-            {
-              "rank": 13,
+              "rank": 14,
               "player_id": "36",
               "name": "Jessie Eldridge",
               "team": "Montréal Victoire",
@@ -1537,7 +1561,31 @@
               }
             },
             {
-              "rank": 14,
+              "rank": 15,
+              "player_id": "305",
+              "name": "Nina Jobst-Smith",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 28,
+              "position": "RD",
+              "games_played": 5,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/305.jpg",
+              "stats": {
+                "games_played": "5",
+                "goals": "1",
+                "assists": "5",
+                "points": "6",
+                "plus_minus": "2",
+                "penalty_minutes": "0",
+                "power_play_goals": "1",
+                "game_winning_goals": "0",
+                "shots": "7",
+                "shooting_percentage": "14.3"
+              }
+            },
+            {
+              "rank": 16,
               "player_id": "330",
               "name": "Laila Edwards",
               "team": "San Jose Sea Lions",
@@ -1561,31 +1609,7 @@
               }
             },
             {
-              "rank": 15,
-              "player_id": "313",
-              "name": "Sara Hjalmarsson",
-              "team": "Toronto Sceptres",
-              "team_code": "TOR",
-              "number": 19,
-              "position": "C",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/313.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "1",
-                "assists": "5",
-                "points": "6",
-                "plus_minus": "2",
-                "penalty_minutes": "0",
-                "power_play_goals": "0",
-                "game_winning_goals": "0",
-                "shots": "11",
-                "shooting_percentage": "9.1"
-              }
-            },
-            {
-              "rank": 16,
+              "rank": 17,
               "player_id": "25",
               "name": "Grace Zumwinkle",
               "team": "Minnesota Frost",
@@ -1609,7 +1633,7 @@
               }
             },
             {
-              "rank": 17,
+              "rank": 18,
               "player_id": "192",
               "name": "Brooke McQuigge",
               "team": "Ottawa Charge",
@@ -1633,7 +1657,7 @@
               }
             },
             {
-              "rank": 18,
+              "rank": 19,
               "player_id": "345",
               "name": "Jamie Nelson",
               "team": "Toronto Sceptres",
@@ -1648,7 +1672,7 @@
                 "goals": "4",
                 "assists": "1",
                 "points": "5",
-                "plus_minus": "3",
+                "plus_minus": "2",
                 "penalty_minutes": "15",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
@@ -1657,7 +1681,7 @@
               }
             },
             {
-              "rank": 19,
+              "rank": 20,
               "player_id": "15",
               "name": "Alina Müller",
               "team": "Hamilton Havoc",
@@ -1681,7 +1705,7 @@
               }
             },
             {
-              "rank": 20,
+              "rank": 21,
               "player_id": "42",
               "name": "Abby Roque",
               "team": "Montréal Victoire",
@@ -1705,7 +1729,7 @@
               }
             },
             {
-              "rank": 21,
+              "rank": 22,
               "player_id": "190",
               "name": "Klára Hymlárová",
               "team": "Minnesota Frost",
@@ -1729,7 +1753,7 @@
               }
             },
             {
-              "rank": 22,
+              "rank": 23,
               "player_id": "78",
               "name": "Susanna Tapani",
               "team": "Boston Fleet",
@@ -1750,30 +1774,6 @@
                 "game_winning_goals": "1",
                 "shots": "12",
                 "shooting_percentage": "16.7"
-              }
-            },
-            {
-              "rank": 23,
-              "player_id": "305",
-              "name": "Nina Jobst-Smith",
-              "team": "Detroit Clutch",
-              "team_code": "DET",
-              "number": 28,
-              "position": "RD",
-              "games_played": 5,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/305.jpg",
-              "stats": {
-                "games_played": "5",
-                "goals": "1",
-                "assists": "4",
-                "points": "5",
-                "plus_minus": "2",
-                "penalty_minutes": "0",
-                "power_play_goals": "1",
-                "game_winning_goals": "0",
-                "shots": "7",
-                "shooting_percentage": "14.3"
               }
             },
             {
@@ -1928,11 +1928,11 @@
               "team_code": "TOR",
               "number": 42,
               "position": "RW",
-              "games_played": 6,
+              "games_played": 7,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/26.jpg",
               "stats": {
-                "games_played": "6",
+                "games_played": "7",
                 "goals": "2",
                 "assists": "2",
                 "points": "4",
@@ -1940,8 +1940,8 @@
                 "penalty_minutes": "2",
                 "power_play_goals": "0",
                 "game_winning_goals": "1",
-                "shots": "6",
-                "shooting_percentage": "33.3"
+                "shots": "8",
+                "shooting_percentage": "25.0"
               }
             },
             {
@@ -1960,7 +1960,7 @@
                 "goals": "2",
                 "assists": "2",
                 "points": "4",
-                "plus_minus": "3",
+                "plus_minus": "4",
                 "penalty_minutes": "2",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
@@ -2012,8 +2012,8 @@
                 "penalty_minutes": "6",
                 "power_play_goals": "0",
                 "game_winning_goals": "1",
-                "shots": "7",
-                "shooting_percentage": "14.3"
+                "shots": "8",
+                "shooting_percentage": "12.5"
               }
             },
             {
@@ -2498,30 +2498,6 @@
             },
             {
               "rank": 54,
-              "player_id": "16",
-              "name": "Jamie Lee Rattray",
-              "team": "Toronto Sceptres",
-              "team_code": "TOR",
-              "number": 47,
-              "position": "LW",
-              "games_played": 6,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/16.jpg",
-              "stats": {
-                "games_played": "6",
-                "goals": "1",
-                "assists": "2",
-                "points": "3",
-                "plus_minus": "-3",
-                "penalty_minutes": "0",
-                "power_play_goals": "1",
-                "game_winning_goals": "0",
-                "shots": "17",
-                "shooting_percentage": "5.9"
-              }
-            },
-            {
-              "rank": 55,
               "player_id": "17",
               "name": "Theresa Schafzahl",
               "team": "Seattle Torrent",
@@ -2545,7 +2521,7 @@
               }
             },
             {
-              "rank": 56,
+              "rank": 55,
               "player_id": "12",
               "name": "Megan Keller",
               "team": "Boston Fleet",
@@ -2569,7 +2545,7 @@
               }
             },
             {
-              "rank": 57,
+              "rank": 56,
               "player_id": "30",
               "name": "Kristin O'Neill",
               "team": "San Jose Sea Lions",
@@ -2593,6 +2569,30 @@
               }
             },
             {
+              "rank": 57,
+              "player_id": "16",
+              "name": "Jamie Lee Rattray",
+              "team": "Toronto Sceptres",
+              "team_code": "TOR",
+              "number": 47,
+              "position": "LW",
+              "games_played": 7,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/16.jpg",
+              "stats": {
+                "games_played": "7",
+                "goals": "1",
+                "assists": "2",
+                "points": "3",
+                "plus_minus": "-3",
+                "penalty_minutes": "0",
+                "power_play_goals": "1",
+                "game_winning_goals": "0",
+                "shots": "17",
+                "shooting_percentage": "5.9"
+              }
+            },
+            {
               "rank": 58,
               "player_id": "44",
               "name": "Ella Shelton",
@@ -2608,7 +2608,7 @@
                 "goals": "0",
                 "assists": "3",
                 "points": "3",
-                "plus_minus": "2",
+                "plus_minus": "3",
                 "penalty_minutes": "17",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
@@ -2632,11 +2632,11 @@
                 "goals": "0",
                 "assists": "3",
                 "points": "3",
-                "plus_minus": "-3",
+                "plus_minus": "-4",
                 "penalty_minutes": "2",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
-                "shots": "7",
+                "shots": "8",
                 "shooting_percentage": "0.0"
               }
             },
@@ -2690,30 +2690,6 @@
             },
             {
               "rank": 62,
-              "player_id": "357",
-              "name": "Brooke Disher",
-              "team": "Toronto Sceptres",
-              "team_code": "TOR",
-              "number": 28,
-              "position": "LD",
-              "games_played": 6,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/357.jpg",
-              "stats": {
-                "games_played": "6",
-                "goals": "0",
-                "assists": "3",
-                "points": "3",
-                "plus_minus": "0",
-                "penalty_minutes": "2",
-                "power_play_goals": "0",
-                "game_winning_goals": "0",
-                "shots": "12",
-                "shooting_percentage": "0.0"
-              }
-            },
-            {
-              "rank": 63,
               "player_id": "115",
               "name": "Michela Cava",
               "team": "Ottawa Charge",
@@ -2733,6 +2709,30 @@
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
                 "shots": "8",
+                "shooting_percentage": "0.0"
+              }
+            },
+            {
+              "rank": 63,
+              "player_id": "357",
+              "name": "Brooke Disher",
+              "team": "Toronto Sceptres",
+              "team_code": "TOR",
+              "number": 28,
+              "position": "LD",
+              "games_played": 7,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/357.jpg",
+              "stats": {
+                "games_played": "7",
+                "goals": "0",
+                "assists": "3",
+                "points": "3",
+                "plus_minus": "0",
+                "penalty_minutes": "2",
+                "power_play_goals": "0",
+                "game_winning_goals": "0",
+                "shots": "14",
                 "shooting_percentage": "0.0"
               }
             },
@@ -2776,7 +2776,7 @@
                 "goals": "0",
                 "assists": "3",
                 "points": "3",
-                "plus_minus": "4",
+                "plus_minus": "5",
                 "penalty_minutes": "2",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
@@ -3040,7 +3040,7 @@
                 "goals": "1",
                 "assists": "1",
                 "points": "2",
-                "plus_minus": "1",
+                "plus_minus": "0",
                 "penalty_minutes": "0",
                 "power_play_goals": "1",
                 "game_winning_goals": "1",
@@ -3344,11 +3344,11 @@
               "team_code": "DET",
               "number": 3,
               "position": "RD",
-              "games_played": 4,
+              "games_played": 5,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/196.jpg",
               "stats": {
-                "games_played": "4",
+                "games_played": "5",
                 "goals": "0",
                 "assists": "2",
                 "points": "2",
@@ -3356,7 +3356,7 @@
                 "penalty_minutes": "0",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
-                "shots": "10",
+                "shots": "13",
                 "shooting_percentage": "0.0"
               }
             },
@@ -3520,7 +3520,7 @@
                 "goals": "0",
                 "assists": "2",
                 "points": "2",
-                "plus_minus": "2",
+                "plus_minus": "1",
                 "penalty_minutes": "2",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
@@ -3823,15 +3823,15 @@
             },
             {
               "rank": 4,
-              "player_id": "211",
-              "name": "Raygan Kirk",
-              "team": "Toronto Sceptres",
-              "team_code": "TOR",
-              "number": 1,
+              "player_id": "408",
+              "name": "Andrea Brändli",
+              "team": "Detroit Clutch",
+              "team_code": "DET",
+              "number": 20,
               "position": "G",
-              "games_played": 6,
+              "games_played": 5,
               "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/211.jpg",
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/408.jpg",
               "value": "3"
             },
             {
