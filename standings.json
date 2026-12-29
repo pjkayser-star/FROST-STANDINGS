@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-29T00:43:12+00:00",
+  "generated_at": "2026-12-29T06:57:47+00:00",
   "columns": [
     {
       "key": "gp",
@@ -78,25 +78,25 @@
           "abbr": "TOR",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135285.png",
           "stats": {
-            "gp": "6",
+            "gp": "7",
             "w": "2",
             "otw": "2",
             "otl": "1",
-            "l": "1",
+            "l": "2",
             "pts": "11",
-            "gf": "24",
-            "ga": "15",
-            "diff": "+9",
-            "streak": "W2"
+            "gf": "27",
+            "ga": "19",
+            "diff": "+8",
+            "streak": "L1"
           },
           "rank": 2,
           "wins": 2,
           "otw": 2,
           "otl": 1,
-          "losses": 1,
+          "losses": 2,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\TOR.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\TOR.png",
-          "record": "2-2-1-1"
+          "record": "2-2-1-2"
         },
         {
           "team": "Ottawa Charge",
@@ -258,25 +258,25 @@
           "abbr": "DET",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135287.png",
           "stats": {
-            "gp": "4",
-            "w": "2",
+            "gp": "5",
+            "w": "3",
             "otw": "0",
             "otl": "2",
             "l": "0",
-            "pts": "8",
-            "gf": "12",
-            "ga": "12",
-            "diff": "0",
-            "streak": "L1"
+            "pts": "11",
+            "gf": "16",
+            "ga": "15",
+            "diff": "+1",
+            "streak": "W1"
           },
           "rank": 3,
-          "wins": 2,
+          "wins": 3,
           "otw": 0,
           "otl": 2,
           "losses": 0,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\DET.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\DET.png",
-          "record": "2-0-2-0"
+          "record": "3-0-2-0"
         },
         {
           "team": "San Jose Sea Lions",
