@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "season_id": 11,
-  "generated_at": "2026-12-31T01:28:47+00:00",
+  "generated_at": "2026-12-31T07:40:36+00:00",
   "highlight_team": {
     "code": "MIN",
     "name": "Minnesota Frost"
@@ -273,7 +273,7 @@
               "team_code": "BOS",
               "number": 13,
               "position": "C",
-              "games_played": 7,
+              "games_played": 8,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/97.jpg",
               "value": "2"
@@ -830,6 +830,19 @@
             },
             {
               "rank": 2,
+              "player_id": "78",
+              "name": "Susanna Tapani",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 77,
+              "position": "C",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/78.jpg",
+              "value": "3"
+            },
+            {
+              "rank": 3,
               "player_id": "15",
               "name": "Alina Müller",
               "team": "Hamilton Havoc",
@@ -842,7 +855,7 @@
               "value": "3"
             },
             {
-              "rank": 3,
+              "rank": 4,
               "player_id": "355",
               "name": "Elyssa Biederman",
               "team": "Hamilton Havoc",
@@ -855,30 +868,17 @@
               "value": "3"
             },
             {
-              "rank": 4,
-              "player_id": "88",
-              "name": "Kateřina Mrázová",
-              "team": "Ottawa Charge",
-              "team_code": "OTT",
-              "number": 16,
-              "position": "C",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/88.jpg",
-              "value": "2"
-            },
-            {
               "rank": 5,
-              "player_id": "313",
-              "name": "Sara Hjalmarsson",
-              "team": "Toronto Sceptres",
-              "team_code": "TOR",
-              "number": 19,
-              "position": "C",
-              "games_played": 7,
+              "player_id": "8",
+              "name": "Loren Gabel",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 18,
+              "position": "LW",
+              "games_played": 8,
               "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/313.jpg",
-              "value": "2"
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/8.jpg",
+              "value": "3"
             }
           ]
         },
@@ -1101,7 +1101,7 @@
         {
           "key": "shots",
           "title": "Shots",
-          "has_highlight": true,
+          "has_highlight": false,
           "rows": [
             {
               "rank": 1,
@@ -1111,13 +1111,52 @@
               "team_code": "SJ",
               "number": 10,
               "position": "RD",
-              "games_played": 7,
+              "games_played": 8,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/330.jpg",
-              "value": "30"
+              "value": "32"
             },
             {
               "rank": 2,
+              "player_id": "259",
+              "name": "Abby Newhook",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 19,
+              "position": "RW",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/259.jpg",
+              "value": "30"
+            },
+            {
+              "rank": 3,
+              "player_id": "66",
+              "name": "Maggie Connors",
+              "team": "San Jose Sea Lions",
+              "team_code": "SJ",
+              "number": 22,
+              "position": "LW",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/66.jpg",
+              "value": "29"
+            },
+            {
+              "rank": 4,
+              "player_id": "12",
+              "name": "Megan Keller",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 5,
+              "position": "LD",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/12.jpg",
+              "value": "27"
+            },
+            {
+              "rank": 5,
               "player_id": "210",
               "name": "Julia Gosling",
               "team": "Seattle Torrent",
@@ -1128,45 +1167,6 @@
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/210.jpg",
               "value": "26"
-            },
-            {
-              "rank": 3,
-              "player_id": "259",
-              "name": "Abby Newhook",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 19,
-              "position": "RW",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/259.jpg",
-              "value": "25"
-            },
-            {
-              "rank": 4,
-              "player_id": "66",
-              "name": "Maggie Connors",
-              "team": "San Jose Sea Lions",
-              "team_code": "SJ",
-              "number": 22,
-              "position": "LW",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/66.jpg",
-              "value": "25"
-            },
-            {
-              "rank": 5,
-              "player_id": "25",
-              "name": "Grace Zumwinkle",
-              "team": "Minnesota Frost",
-              "team_code": "MIN",
-              "number": 13,
-              "position": "RW",
-              "games_played": 6,
-              "highlight": true,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/25.jpg",
-              "value": "24"
             }
           ]
         }
@@ -1394,6 +1394,30 @@
             },
             {
               "rank": 8,
+              "player_id": "259",
+              "name": "Abby Newhook",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 19,
+              "position": "RW",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/259.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "4",
+                "assists": "4",
+                "points": "8",
+                "plus_minus": "-1",
+                "penalty_minutes": "2",
+                "power_play_goals": "1",
+                "game_winning_goals": "1",
+                "shots": "30",
+                "shooting_percentage": "13.3"
+              }
+            },
+            {
+              "rank": 9,
               "player_id": "68",
               "name": "Kali Flanagan",
               "team": "Toronto Sceptres",
@@ -1414,30 +1438,6 @@
                 "game_winning_goals": "1",
                 "shots": "20",
                 "shooting_percentage": "15.0"
-              }
-            },
-            {
-              "rank": 9,
-              "player_id": "259",
-              "name": "Abby Newhook",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 19,
-              "position": "RW",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/259.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "3",
-                "assists": "4",
-                "points": "7",
-                "plus_minus": "-2",
-                "penalty_minutes": "2",
-                "power_play_goals": "1",
-                "game_winning_goals": "1",
-                "shots": "25",
-                "shooting_percentage": "12.0"
               }
             },
             {
@@ -1586,6 +1586,30 @@
             },
             {
               "rank": 16,
+              "player_id": "78",
+              "name": "Susanna Tapani",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 77,
+              "position": "C",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/78.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "2",
+                "assists": "4",
+                "points": "6",
+                "plus_minus": "0",
+                "penalty_minutes": "2",
+                "power_play_goals": "1",
+                "game_winning_goals": "1",
+                "shots": "17",
+                "shooting_percentage": "11.8"
+              }
+            },
+            {
+              "rank": 17,
               "player_id": "305",
               "name": "Nina Jobst-Smith",
               "team": "Detroit Clutch",
@@ -1609,7 +1633,7 @@
               }
             },
             {
-              "rank": 17,
+              "rank": 18,
               "player_id": "36",
               "name": "Jessie Eldridge",
               "team": "Montréal Victoire",
@@ -1633,31 +1657,31 @@
               }
             },
             {
-              "rank": 18,
+              "rank": 19,
               "player_id": "330",
               "name": "Laila Edwards",
               "team": "San Jose Sea Lions",
               "team_code": "SJ",
               "number": 10,
               "position": "RD",
-              "games_played": 7,
+              "games_played": 8,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/330.jpg",
               "stats": {
-                "games_played": "7",
+                "games_played": "8",
                 "goals": "1",
                 "assists": "5",
                 "points": "6",
-                "plus_minus": "4",
+                "plus_minus": "3",
                 "penalty_minutes": "2",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
-                "shots": "30",
-                "shooting_percentage": "3.3"
+                "shots": "32",
+                "shooting_percentage": "3.1"
               }
             },
             {
-              "rank": 19,
+              "rank": 20,
               "player_id": "320",
               "name": "Nadia Mattivi",
               "team": "Montréal Victoire",
@@ -1681,7 +1705,7 @@
               }
             },
             {
-              "rank": 20,
+              "rank": 21,
               "player_id": "344",
               "name": "Elisa Holopainen",
               "team": "New York Sirens",
@@ -1705,7 +1729,7 @@
               }
             },
             {
-              "rank": 21,
+              "rank": 22,
               "player_id": "25",
               "name": "Grace Zumwinkle",
               "team": "Minnesota Frost",
@@ -1729,7 +1753,7 @@
               }
             },
             {
-              "rank": 22,
+              "rank": 23,
               "player_id": "192",
               "name": "Brooke McQuigge",
               "team": "Ottawa Charge",
@@ -1753,7 +1777,7 @@
               }
             },
             {
-              "rank": 23,
+              "rank": 24,
               "player_id": "345",
               "name": "Jamie Nelson",
               "team": "Toronto Sceptres",
@@ -1777,7 +1801,7 @@
               }
             },
             {
-              "rank": 24,
+              "rank": 25,
               "player_id": "355",
               "name": "Elyssa Biederman",
               "team": "Hamilton Havoc",
@@ -1801,7 +1825,7 @@
               }
             },
             {
-              "rank": 25,
+              "rank": 26,
               "player_id": "236",
               "name": "Kendall Cooper",
               "team": "Vegas Vanguards",
@@ -1825,7 +1849,7 @@
               }
             },
             {
-              "rank": 26,
+              "rank": 27,
               "player_id": "190",
               "name": "Klára Hymlárová",
               "team": "Minnesota Frost",
@@ -1844,30 +1868,6 @@
                 "penalty_minutes": "2",
                 "power_play_goals": "1",
                 "game_winning_goals": "2",
-                "shots": "12",
-                "shooting_percentage": "16.7"
-              }
-            },
-            {
-              "rank": 27,
-              "player_id": "78",
-              "name": "Susanna Tapani",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 77,
-              "position": "C",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/78.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "2",
-                "assists": "3",
-                "points": "5",
-                "plus_minus": "-1",
-                "penalty_minutes": "2",
-                "power_play_goals": "1",
-                "game_winning_goals": "1",
                 "shots": "12",
                 "shooting_percentage": "16.7"
               }
@@ -1952,20 +1952,20 @@
               "team_code": "SJ",
               "number": 12,
               "position": "C",
-              "games_played": 7,
+              "games_played": 8,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/365.jpg",
               "stats": {
-                "games_played": "7",
+                "games_played": "8",
                 "goals": "3",
                 "assists": "1",
                 "points": "4",
-                "plus_minus": "1",
+                "plus_minus": "0",
                 "penalty_minutes": "2",
                 "power_play_goals": "1",
                 "game_winning_goals": "0",
-                "shots": "11",
-                "shooting_percentage": "27.3"
+                "shots": "12",
+                "shooting_percentage": "25.0"
               }
             },
             {
@@ -2066,6 +2066,54 @@
             },
             {
               "rank": 36,
+              "player_id": "274",
+              "name": "Natálie Mlýnková",
+              "team": "San Jose Sea Lions",
+              "team_code": "SJ",
+              "number": 96,
+              "position": "RW",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/274.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "2",
+                "assists": "2",
+                "points": "4",
+                "plus_minus": "-2",
+                "penalty_minutes": "4",
+                "power_play_goals": "0",
+                "game_winning_goals": "1",
+                "shots": "17",
+                "shooting_percentage": "11.8"
+              }
+            },
+            {
+              "rank": 37,
+              "player_id": "30",
+              "name": "Kristin O'Neill",
+              "team": "San Jose Sea Lions",
+              "team_code": "SJ",
+              "number": 43,
+              "position": "C",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/30.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "2",
+                "assists": "2",
+                "points": "4",
+                "plus_minus": "-2",
+                "penalty_minutes": "4",
+                "power_play_goals": "1",
+                "game_winning_goals": "0",
+                "shots": "9",
+                "shooting_percentage": "22.2"
+              }
+            },
+            {
+              "rank": 38,
               "player_id": "65",
               "name": "Jesse Compher",
               "team": "Detroit Clutch",
@@ -2089,7 +2137,7 @@
               }
             },
             {
-              "rank": 37,
+              "rank": 39,
               "player_id": "167",
               "name": "Sidney Morin",
               "team": "Minnesota Frost",
@@ -2113,7 +2161,7 @@
               }
             },
             {
-              "rank": 38,
+              "rank": 40,
               "player_id": "62",
               "name": "Aneta Tejralová",
               "team": "Seattle Torrent",
@@ -2137,7 +2185,7 @@
               }
             },
             {
-              "rank": 39,
+              "rank": 41,
               "player_id": "71",
               "name": "Jocelyne Larocque",
               "team": "Ottawa Charge",
@@ -2161,7 +2209,7 @@
               }
             },
             {
-              "rank": 40,
+              "rank": 42,
               "player_id": "223",
               "name": "Ronja Savolainen",
               "team": "Ottawa Charge",
@@ -2185,7 +2233,7 @@
               }
             },
             {
-              "rank": 41,
+              "rank": 43,
               "player_id": "317",
               "name": "Kiara Zanon",
               "team": "Toronto Sceptres",
@@ -2209,7 +2257,7 @@
               }
             },
             {
-              "rank": 42,
+              "rank": 44,
               "player_id": "280",
               "name": "Casey O'Brien",
               "team": "New York Sirens",
@@ -2233,31 +2281,31 @@
               }
             },
             {
-              "rank": 43,
+              "rank": 45,
               "player_id": "341",
               "name": "Sloane Matthews",
               "team": "San Jose Sea Lions",
               "team_code": "SJ",
               "number": 20,
               "position": "C",
-              "games_played": 7,
+              "games_played": 8,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/341.jpg",
               "stats": {
-                "games_played": "7",
+                "games_played": "8",
                 "goals": "0",
                 "assists": "4",
                 "points": "4",
-                "plus_minus": "-1",
+                "plus_minus": "-2",
                 "penalty_minutes": "2",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
-                "shots": "11",
+                "shots": "12",
                 "shooting_percentage": "0.0"
               }
             },
             {
-              "rank": 44,
+              "rank": 46,
               "player_id": "205",
               "name": "Sarah Fillier",
               "team": "New York Sirens",
@@ -2281,18 +2329,18 @@
               }
             },
             {
-              "rank": 45,
+              "rank": 47,
               "player_id": "285",
               "name": "Maddi Wheeler",
               "team": "San Jose Sea Lions",
               "team_code": "SJ",
               "number": 28,
               "position": "LW",
-              "games_played": 5,
+              "games_played": 6,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/285.jpg",
               "stats": {
-                "games_played": "5",
+                "games_played": "6",
                 "goals": "3",
                 "assists": "0",
                 "points": "3",
@@ -2300,12 +2348,12 @@
                 "penalty_minutes": "4",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
-                "shots": "10",
-                "shooting_percentage": "30.0"
+                "shots": "11",
+                "shooting_percentage": "27.3"
               }
             },
             {
-              "rank": 46,
+              "rank": 48,
               "player_id": "331",
               "name": "Lacey Eden",
               "team": "Vegas Vanguards",
@@ -2329,7 +2377,7 @@
               }
             },
             {
-              "rank": 47,
+              "rank": 49,
               "player_id": "201",
               "name": "Lina Ljungblom",
               "team": "Montréal Victoire",
@@ -2353,7 +2401,7 @@
               }
             },
             {
-              "rank": 48,
+              "rank": 50,
               "player_id": "61",
               "name": "Hayley Scamurra",
               "team": "Vegas Vanguards",
@@ -2377,31 +2425,7 @@
               }
             },
             {
-              "rank": 49,
-              "player_id": "66",
-              "name": "Maggie Connors",
-              "team": "San Jose Sea Lions",
-              "team_code": "SJ",
-              "number": 22,
-              "position": "LW",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/66.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "2",
-                "assists": "1",
-                "points": "3",
-                "plus_minus": "2",
-                "penalty_minutes": "4",
-                "power_play_goals": "0",
-                "game_winning_goals": "1",
-                "shots": "25",
-                "shooting_percentage": "8.0"
-              }
-            },
-            {
-              "rank": 50,
+              "rank": 51,
               "player_id": "72",
               "name": "Rebecca Leslie",
               "team": "Ottawa Charge",
@@ -2425,55 +2449,79 @@
               }
             },
             {
-              "rank": 51,
-              "player_id": "274",
-              "name": "Natálie Mlýnková",
+              "rank": 52,
+              "player_id": "66",
+              "name": "Maggie Connors",
               "team": "San Jose Sea Lions",
               "team_code": "SJ",
-              "number": 96,
-              "position": "RW",
-              "games_played": 7,
+              "number": 22,
+              "position": "LW",
+              "games_played": 8,
               "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/274.jpg",
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/66.jpg",
               "stats": {
-                "games_played": "7",
+                "games_played": "8",
                 "goals": "2",
                 "assists": "1",
                 "points": "3",
-                "plus_minus": "0",
+                "plus_minus": "1",
                 "penalty_minutes": "4",
                 "power_play_goals": "0",
                 "game_winning_goals": "1",
-                "shots": "16",
-                "shooting_percentage": "12.5"
+                "shots": "29",
+                "shooting_percentage": "6.9"
               }
             },
             {
-              "rank": 52,
+              "rank": 53,
+              "player_id": "97",
+              "name": "Liz Schepers",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 13,
+              "position": "C",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/97.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "2",
+                "assists": "1",
+                "points": "3",
+                "plus_minus": "-1",
+                "penalty_minutes": "4",
+                "power_play_goals": "2",
+                "game_winning_goals": "0",
+                "shots": "14",
+                "shooting_percentage": "14.3"
+              }
+            },
+            {
+              "rank": 54,
               "player_id": "246",
               "name": "Haley Winn",
               "team": "Boston Fleet",
               "team_code": "BOS",
               "number": 8,
               "position": "RD",
-              "games_played": 7,
+              "games_played": 8,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/246.jpg",
               "stats": {
-                "games_played": "7",
+                "games_played": "8",
                 "goals": "2",
                 "assists": "1",
                 "points": "3",
-                "plus_minus": "-1",
+                "plus_minus": "0",
                 "penalty_minutes": "6",
                 "power_play_goals": "0",
                 "game_winning_goals": "0",
-                "shots": "15",
-                "shooting_percentage": "13.3"
+                "shots": "19",
+                "shooting_percentage": "10.5"
               }
             },
             {
-              "rank": 53,
+              "rank": 55,
               "player_id": "75",
               "name": "Sarah Nurse",
               "team": "Vancouver Goldeneyes",
@@ -2497,7 +2545,7 @@
               }
             },
             {
-              "rank": 54,
+              "rank": 56,
               "player_id": "37",
               "name": "Élizabeth Giguère",
               "team": "Minnesota Frost",
@@ -2521,7 +2569,7 @@
               }
             },
             {
-              "rank": 55,
+              "rank": 57,
               "player_id": "332",
               "name": "Nelli Laitinen",
               "team": "Hamilton Havoc",
@@ -2545,7 +2593,7 @@
               }
             },
             {
-              "rank": 56,
+              "rank": 58,
               "player_id": "17",
               "name": "Theresa Schafzahl",
               "team": "Seattle Torrent",
@@ -2566,54 +2614,6 @@
                 "game_winning_goals": "0",
                 "shots": "7",
                 "shooting_percentage": "14.3"
-              }
-            },
-            {
-              "rank": 57,
-              "player_id": "12",
-              "name": "Megan Keller",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 5,
-              "position": "LD",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/12.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "1",
-                "assists": "2",
-                "points": "3",
-                "plus_minus": "-3",
-                "penalty_minutes": "0",
-                "power_play_goals": "1",
-                "game_winning_goals": "0",
-                "shots": "21",
-                "shooting_percentage": "4.8"
-              }
-            },
-            {
-              "rank": 58,
-              "player_id": "30",
-              "name": "Kristin O'Neill",
-              "team": "San Jose Sea Lions",
-              "team_code": "SJ",
-              "number": 43,
-              "position": "C",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/30.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "1",
-                "assists": "2",
-                "points": "3",
-                "plus_minus": "-1",
-                "penalty_minutes": "2",
-                "power_play_goals": "0",
-                "game_winning_goals": "0",
-                "shots": "8",
-                "shooting_percentage": "12.5"
               }
             },
             {
@@ -2642,6 +2642,78 @@
             },
             {
               "rank": 60,
+              "player_id": "242",
+              "name": "Rory Guilday",
+              "team": "San Jose Sea Lions",
+              "team_code": "SJ",
+              "number": 5,
+              "position": "LD",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/242.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "1",
+                "assists": "2",
+                "points": "3",
+                "plus_minus": "3",
+                "penalty_minutes": "8",
+                "power_play_goals": "0",
+                "game_winning_goals": "0",
+                "shots": "10",
+                "shooting_percentage": "10.0"
+              }
+            },
+            {
+              "rank": 61,
+              "player_id": "12",
+              "name": "Megan Keller",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 5,
+              "position": "LD",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/12.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "1",
+                "assists": "2",
+                "points": "3",
+                "plus_minus": "-2",
+                "penalty_minutes": "0",
+                "power_play_goals": "1",
+                "game_winning_goals": "0",
+                "shots": "27",
+                "shooting_percentage": "3.7"
+              }
+            },
+            {
+              "rank": 62,
+              "player_id": "389",
+              "name": "Reichen Kirchmair",
+              "team": "San Jose Sea Lions",
+              "team_code": "SJ",
+              "number": 91,
+              "position": "RW",
+              "games_played": 8,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/389.jpg",
+              "stats": {
+                "games_played": "8",
+                "goals": "1",
+                "assists": "2",
+                "points": "3",
+                "plus_minus": "0",
+                "penalty_minutes": "2",
+                "power_play_goals": "0",
+                "game_winning_goals": "0",
+                "shots": "7",
+                "shooting_percentage": "14.3"
+              }
+            },
+            {
+              "rank": 63,
               "player_id": "44",
               "name": "Ella Shelton",
               "team": "Toronto Sceptres",
@@ -2665,7 +2737,7 @@
               }
             },
             {
-              "rank": 61,
+              "rank": 64,
               "player_id": "141",
               "name": "Akane Shiga",
               "team": "Detroit Clutch",
@@ -2689,7 +2761,7 @@
               }
             },
             {
-              "rank": 62,
+              "rank": 65,
               "player_id": "206",
               "name": "Elle Hartje",
               "team": "New York Sirens",
@@ -2713,7 +2785,7 @@
               }
             },
             {
-              "rank": 63,
+              "rank": 66,
               "player_id": "398",
               "name": "Makenna Webster",
               "team": "New York Sirens",
@@ -2737,7 +2809,7 @@
               }
             },
             {
-              "rank": 64,
+              "rank": 67,
               "player_id": "47",
               "name": "Micah Zandee-Hart",
               "team": "New York Sirens",
@@ -2761,7 +2833,7 @@
               }
             },
             {
-              "rank": 65,
+              "rank": 68,
               "player_id": "115",
               "name": "Michela Cava",
               "team": "Ottawa Charge",
@@ -2785,7 +2857,7 @@
               }
             },
             {
-              "rank": 66,
+              "rank": 69,
               "player_id": "357",
               "name": "Brooke Disher",
               "team": "Toronto Sceptres",
@@ -2809,7 +2881,7 @@
               }
             },
             {
-              "rank": 67,
+              "rank": 70,
               "player_id": "88",
               "name": "Kateřina Mrázová",
               "team": "Ottawa Charge",
@@ -2833,7 +2905,7 @@
               }
             },
             {
-              "rank": 68,
+              "rank": 71,
               "player_id": "74",
               "name": "Allie Munroe",
               "team": "Toronto Sceptres",
@@ -2857,7 +2929,7 @@
               }
             },
             {
-              "rank": 69,
+              "rank": 72,
               "player_id": "348",
               "name": "Jordan Ray",
               "team": "Ottawa Charge",
@@ -2881,7 +2953,7 @@
               }
             },
             {
-              "rank": 70,
+              "rank": 73,
               "player_id": "316",
               "name": "Clara Van Wieren",
               "team": "Toronto Sceptres",
@@ -2905,7 +2977,7 @@
               }
             },
             {
-              "rank": 71,
+              "rank": 74,
               "player_id": "349",
               "name": "Avi Adam",
               "team": "Montréal Victoire",
@@ -2929,7 +3001,7 @@
               }
             },
             {
-              "rank": 72,
+              "rank": 75,
               "player_id": "271",
               "name": "Tamara Giaquinto",
               "team": "Montréal Victoire",
@@ -2953,7 +3025,7 @@
               }
             },
             {
-              "rank": 73,
+              "rank": 76,
               "player_id": "293",
               "name": "Sydney Langseth",
               "team": "Vegas Vanguards",
@@ -2977,7 +3049,7 @@
               }
             },
             {
-              "rank": 74,
+              "rank": 77,
               "player_id": "230",
               "name": "Allyson Simpson",
               "team": "Hamilton Havoc",
@@ -3001,31 +3073,7 @@
               }
             },
             {
-              "rank": 75,
-              "player_id": "97",
-              "name": "Liz Schepers",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 13,
-              "position": "C",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/97.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "2",
-                "assists": "0",
-                "points": "2",
-                "plus_minus": "-2",
-                "penalty_minutes": "4",
-                "power_play_goals": "2",
-                "game_winning_goals": "0",
-                "shots": "10",
-                "shooting_percentage": "20.0"
-              }
-            },
-            {
-              "rank": 76,
+              "rank": 78,
               "player_id": "363",
               "name": "Grace Elliott",
               "team": "Seattle Torrent",
@@ -3049,7 +3097,7 @@
               }
             },
             {
-              "rank": 77,
+              "rank": 79,
               "player_id": "279",
               "name": "Kira Juodikis",
               "team": "Detroit Clutch",
@@ -3073,7 +3121,7 @@
               }
             },
             {
-              "rank": 78,
+              "rank": 80,
               "player_id": "104",
               "name": "Denisa Křížová",
               "team": "New York Sirens",
@@ -3097,7 +3145,7 @@
               }
             },
             {
-              "rank": 79,
+              "rank": 81,
               "player_id": "220",
               "name": "Mannon McMahon",
               "team": "Vancouver Goldeneyes",
@@ -3121,7 +3169,7 @@
               }
             },
             {
-              "rank": 80,
+              "rank": 82,
               "player_id": "359",
               "name": "MK O'Brien",
               "team": "Detroit Clutch",
@@ -3145,7 +3193,7 @@
               }
             },
             {
-              "rank": 81,
+              "rank": 83,
               "player_id": "126",
               "name": "Samantha Cogan",
               "team": "Minnesota Frost",
@@ -3169,7 +3217,7 @@
               }
             },
             {
-              "rank": 82,
+              "rank": 84,
               "player_id": "157",
               "name": "Catherine Dubois",
               "team": "Montréal Victoire",
@@ -3193,7 +3241,7 @@
               }
             },
             {
-              "rank": 83,
+              "rank": 85,
               "player_id": "21",
               "name": "Taylor Fox",
               "team": "Minnesota Frost",
@@ -3217,7 +3265,7 @@
               }
             },
             {
-              "rank": 84,
+              "rank": 86,
               "player_id": "253",
               "name": "Nicole Gosling",
               "team": "Hamilton Havoc",
@@ -3241,7 +3289,7 @@
               }
             },
             {
-              "rank": 85,
+              "rank": 87,
               "player_id": "292",
               "name": "Jada Habisch",
               "team": "Vegas Vanguards",
@@ -3265,7 +3313,7 @@
               }
             },
             {
-              "rank": 86,
+              "rank": 88,
               "player_id": "245",
               "name": "Kristýna Kaltounková",
               "team": "New York Sirens",
@@ -3289,7 +3337,7 @@
               }
             },
             {
-              "rank": 87,
+              "rank": 89,
               "player_id": "73",
               "name": "Emma Maltais",
               "team": "Montréal Victoire",
@@ -3313,7 +3361,7 @@
               }
             },
             {
-              "rank": 88,
+              "rank": 90,
               "player_id": "340",
               "name": "Sydney Morrow",
               "team": "Seattle Torrent",
@@ -3337,7 +3385,7 @@
               }
             },
             {
-              "rank": 89,
+              "rank": 91,
               "player_id": "338",
               "name": "Petra Nieminen",
               "team": "Montréal Victoire",
@@ -3361,7 +3409,7 @@
               }
             },
             {
-              "rank": 90,
+              "rank": 92,
               "player_id": "142",
               "name": "Natalie Snodgrass",
               "team": "Vegas Vanguards",
@@ -3385,7 +3433,7 @@
               }
             },
             {
-              "rank": 91,
+              "rank": 93,
               "player_id": "203",
               "name": "Anna Wilgren",
               "team": "Seattle Torrent",
@@ -3409,31 +3457,7 @@
               }
             },
             {
-              "rank": 92,
-              "player_id": "242",
-              "name": "Rory Guilday",
-              "team": "San Jose Sea Lions",
-              "team_code": "SJ",
-              "number": 5,
-              "position": "LD",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/242.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "1",
-                "assists": "1",
-                "points": "2",
-                "plus_minus": "4",
-                "penalty_minutes": "8",
-                "power_play_goals": "0",
-                "game_winning_goals": "0",
-                "shots": "9",
-                "shooting_percentage": "11.1"
-              }
-            },
-            {
-              "rank": 93,
+              "rank": 94,
               "player_id": "240",
               "name": "Fanuza Kadirova",
               "team": "Ottawa Charge",
@@ -3454,30 +3478,6 @@
                 "game_winning_goals": "0",
                 "shots": "20",
                 "shooting_percentage": "5.0"
-              }
-            },
-            {
-              "rank": 94,
-              "player_id": "389",
-              "name": "Reichen Kirchmair",
-              "team": "San Jose Sea Lions",
-              "team_code": "SJ",
-              "number": 91,
-              "position": "RW",
-              "games_played": 7,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/389.jpg",
-              "stats": {
-                "games_played": "7",
-                "goals": "1",
-                "assists": "1",
-                "points": "2",
-                "plus_minus": "-1",
-                "penalty_minutes": "2",
-                "power_play_goals": "0",
-                "game_winning_goals": "0",
-                "shots": "7",
-                "shooting_percentage": "14.3"
               }
             },
             {
@@ -3653,19 +3653,6 @@
             },
             {
               "rank": 2,
-              "player_id": "6",
-              "name": "Aerin Frankel",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 31,
-              "position": "G",
-              "games_played": 6,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/6.jpg",
-              "value": "1.46"
-            },
-            {
-              "rank": 3,
               "player_id": "250",
               "name": "Hannah Murphy",
               "team": "Seattle Torrent",
@@ -3675,6 +3662,19 @@
               "games_played": 6,
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/250.jpg",
+              "value": "1.52"
+            },
+            {
+              "rank": 3,
+              "player_id": "6",
+              "name": "Aerin Frankel",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 31,
+              "position": "G",
+              "games_played": 7,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/6.jpg",
               "value": "1.52"
             },
             {
@@ -3712,19 +3712,6 @@
           "rows": [
             {
               "rank": 1,
-              "player_id": "6",
-              "name": "Aerin Frankel",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 31,
-              "position": "G",
-              "games_played": 6,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/6.jpg",
-              "value": "0.944"
-            },
-            {
-              "rank": 2,
               "player_id": "250",
               "name": "Hannah Murphy",
               "team": "Seattle Torrent",
@@ -3737,7 +3724,7 @@
               "value": "0.943"
             },
             {
-              "rank": 3,
+              "rank": 2,
               "player_id": "314",
               "name": "Jessie McPherson",
               "team": "Toronto Sceptres",
@@ -3748,6 +3735,19 @@
               "highlight": false,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/314.jpg",
               "value": "0.943"
+            },
+            {
+              "rank": 3,
+              "player_id": "6",
+              "name": "Aerin Frankel",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 31,
+              "position": "G",
+              "games_played": 7,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/6.jpg",
+              "value": "0.938"
             },
             {
               "rank": 4,
@@ -3784,19 +3784,6 @@
           "rows": [
             {
               "rank": 1,
-              "player_id": "6",
-              "name": "Aerin Frankel",
-              "team": "Boston Fleet",
-              "team_code": "BOS",
-              "number": 31,
-              "position": "G",
-              "games_played": 6,
-              "highlight": false,
-              "photo": "https://assets.leaguestat.com/pwhl/60x60/6.jpg",
-              "value": "4"
-            },
-            {
-              "rank": 2,
               "player_id": "250",
               "name": "Hannah Murphy",
               "team": "Seattle Torrent",
@@ -3809,7 +3796,7 @@
               "value": "4"
             },
             {
-              "rank": 3,
+              "rank": 2,
               "player_id": "123",
               "name": "Maddie Rooney",
               "team": "Minnesota Frost",
@@ -3819,6 +3806,19 @@
               "games_played": 6,
               "highlight": true,
               "photo": "https://assets.leaguestat.com/pwhl/60x60/123.jpg",
+              "value": "4"
+            },
+            {
+              "rank": 3,
+              "player_id": "6",
+              "name": "Aerin Frankel",
+              "team": "Boston Fleet",
+              "team_code": "BOS",
+              "number": 31,
+              "position": "G",
+              "games_played": 7,
+              "highlight": false,
+              "photo": "https://assets.leaguestat.com/pwhl/60x60/6.jpg",
               "value": "4"
             },
             {
