@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-31T00:24:24+00:00",
+  "generated_at": "2026-12-31T06:42:13+00:00",
   "columns": [
     {
       "key": "gp",
@@ -53,25 +53,25 @@
           "abbr": "BOS",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135279.png",
           "stats": {
-            "gp": "7",
+            "gp": "8",
             "w": "3",
             "otw": "1",
-            "otl": "1",
+            "otl": "2",
             "l": "2",
-            "pts": "12",
-            "gf": "13",
-            "ga": "16",
-            "diff": "-3",
-            "streak": "L2"
+            "pts": "13",
+            "gf": "15",
+            "ga": "19",
+            "diff": "-4",
+            "streak": "L3"
           },
           "rank": 1,
           "wins": 3,
           "otw": 1,
-          "otl": 1,
+          "otl": 2,
           "losses": 2,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\BOS.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\BOS.png",
-          "record": "3-1-1-2"
+          "record": "3-1-2-2"
         },
         {
           "team": "Toronto Sceptres",
@@ -308,25 +308,25 @@
           "abbr": "SJ",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135286.png",
           "stats": {
-            "gp": "7",
+            "gp": "8",
             "w": "2",
-            "otw": "0",
+            "otw": "1",
             "otl": "2",
             "l": "3",
-            "pts": "8",
-            "gf": "14",
-            "ga": "22",
-            "diff": "-8",
-            "streak": "W2"
+            "pts": "10",
+            "gf": "17",
+            "ga": "24",
+            "diff": "-7",
+            "streak": "W3"
           },
           "rank": 5,
           "wins": 2,
-          "otw": 0,
+          "otw": 1,
           "otl": 2,
           "losses": 3,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SJ.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SJ.png",
-          "record": "2-0-2-3"
+          "record": "2-1-2-3"
         },
         {
           "team": "Vancouver Goldeneyes",
