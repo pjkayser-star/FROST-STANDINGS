@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2026-12-31T18:27:29+00:00",
+  "generated_at": "2027-01-01T00:24:49+00:00",
   "columns": [
     {
       "key": "gp",
@@ -185,8 +185,8 @@
             "l": "4",
             "pts": "6",
             "gf": "12",
-            "ga": "15",
-            "diff": "-3",
+            "ga": "20",
+            "diff": "-8",
             "streak": "L3"
           },
           "rank": 6,
@@ -214,9 +214,9 @@
             "otl": "0",
             "l": "2",
             "pts": "12",
-            "gf": "23",
+            "gf": "28",
             "ga": "10",
-            "diff": "+13",
+            "diff": "+18",
             "streak": "L1"
           },
           "rank": 1,
