@@ -1,7 +1,7 @@
 {
   "league": "PWHL",
   "source": "https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings",
-  "generated_at": "2027-01-01T00:24:49+00:00",
+  "generated_at": "2027-01-01T14:00:14+00:00",
   "columns": [
     {
       "key": "gp",
@@ -124,31 +124,6 @@
           "record": "0-4-1-2"
         },
         {
-          "team": "Hamilton Havoc",
-          "abbr": "HAM",
-          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135289.png",
-          "stats": {
-            "gp": "6",
-            "w": "1",
-            "otw": "1",
-            "otl": "2",
-            "l": "2",
-            "pts": "7",
-            "gf": "12",
-            "ga": "20",
-            "diff": "-8",
-            "streak": "W1"
-          },
-          "rank": 4,
-          "wins": 1,
-          "otw": 1,
-          "otl": 2,
-          "losses": 2,
-          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\HAM.png",
-          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\HAM.png",
-          "record": "1-1-2-2"
-        },
-        {
           "team": "Montréal Victoire",
           "abbr": "MTL",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135282.png",
@@ -164,7 +139,7 @@
             "diff": "-1",
             "streak": "L4"
           },
-          "rank": 5,
+          "rank": 4,
           "wins": 2,
           "otw": 0,
           "otl": 1,
@@ -174,29 +149,54 @@
           "record": "2-0-1-3"
         },
         {
+          "team": "Hamilton Havoc",
+          "abbr": "HAM",
+          "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135289.png",
+          "stats": {
+            "gp": "7",
+            "w": "1",
+            "otw": "1",
+            "otl": "2",
+            "l": "3",
+            "pts": "7",
+            "gf": "13",
+            "ga": "22",
+            "diff": "-9",
+            "streak": "L1"
+          },
+          "rank": 5,
+          "wins": 1,
+          "otw": 1,
+          "otl": 2,
+          "losses": 3,
+          "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\HAM.png",
+          "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\HAM.png",
+          "record": "1-1-2-3"
+        },
+        {
           "team": "New York Sirens",
           "abbr": "NY",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135283.png",
           "stats": {
-            "gp": "6",
+            "gp": "7",
             "w": "2",
             "otw": "0",
             "otl": "0",
-            "l": "4",
+            "l": "5",
             "pts": "6",
-            "gf": "12",
-            "ga": "20",
-            "diff": "-8",
-            "streak": "L3"
+            "gf": "14",
+            "ga": "21",
+            "diff": "-7",
+            "streak": "L4"
           },
           "rank": 6,
           "wins": 2,
           "otw": 0,
           "otl": 0,
-          "losses": 4,
+          "losses": 5,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\NY.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\NY.png",
-          "record": "2-0-0-4"
+          "record": "2-0-0-5"
         }
       ]
     },
@@ -208,50 +208,50 @@
           "abbr": "SEA",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135288.png",
           "stats": {
-            "gp": "6",
-            "w": "4",
+            "gp": "7",
+            "w": "5",
             "otw": "0",
             "otl": "0",
             "l": "2",
-            "pts": "12",
-            "gf": "28",
-            "ga": "10",
-            "diff": "+18",
-            "streak": "L1"
+            "pts": "15",
+            "gf": "29",
+            "ga": "12",
+            "diff": "+17",
+            "streak": "W1"
           },
           "rank": 1,
-          "wins": 4,
+          "wins": 5,
           "otw": 0,
           "otl": 0,
           "losses": 2,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\SEA.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\SEA.png",
-          "record": "4-0-0-2"
+          "record": "5-0-0-2"
         },
         {
           "team": "Minnesota Frost",
           "abbr": "MIN",
           "logo": "https://a.espncdn.com/i/teamlogos/pwhl/500/135284.png",
           "stats": {
-            "gp": "6",
-            "w": "4",
+            "gp": "7",
+            "w": "5",
             "otw": "0",
             "otl": "0",
             "l": "2",
-            "pts": "12",
-            "gf": "16",
-            "ga": "13",
-            "diff": "+3",
-            "streak": "W3"
+            "pts": "15",
+            "gf": "18",
+            "ga": "14",
+            "diff": "+4",
+            "streak": "W4"
           },
           "rank": 2,
-          "wins": 4,
+          "wins": 5,
           "otw": 0,
           "otl": 0,
           "losses": 2,
           "color_path": "D:\\PWHL 24\\Images\\TEAM COLORS\\MIN.png",
           "logo_path": "D:\\PWHL 24\\Images\\PWHL LOGOS\\WORD LOGOS\\MIN.png",
-          "record": "4-0-0-2"
+          "record": "5-0-0-2"
         },
         {
           "team": "Detroit Clutch",
